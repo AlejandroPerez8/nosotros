@@ -1,0 +1,1171 @@
+{
+ "actualizado": "2026-12-27T18:30:00.000Z",
+ "fuentes": {
+  "CP": "2026-12-27",
+  "CC": "2026-12-27"
+ },
+ "pelis": [
+  {
+   "clave": "cobarde",
+   "titulo": "Cobarde",
+   "original": "Coward",
+   "fecha": "2027-01-01",
+   "fechas": {
+    "CC": "2027-01-01",
+    "CP": "2027-01-01"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/coward",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2375-cobarde"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/50ef1013-16cf-4ee4-936c-83a957aaa16c/media/Poster?width=420"
+  },
+  {
+   "clave": "maestros-del-crimen",
+   "titulo": "Maestros del Crimen",
+   "original": "A Talent For Murder",
+   "fecha": "2027-01-01",
+   "fechas": {
+    "CC": "2027-01-01",
+    "CP": "2027-01-01"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/a-talent-for-murder",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2399-maestros-del-crimen"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/51558f8b-c431-4876-91f3-bf0d140d0c52/media/Poster?width=420"
+  },
+  {
+   "clave": "angry-birds-3",
+   "titulo": "Angry Birds 3",
+   "original": "",
+   "fecha": "2027-01-07",
+   "fechas": {
+    "CC": "2027-01-07",
+    "CP": "2027-01-07"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/angry-birds-3",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2198-angry-birds-3-la-pelicula"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/01e077b9-69b0-4454-bd4b-2a24ecd5173c/media/Poster?width=420"
+  },
+  {
+   "clave": "la-bestia-bajo-fuego",
+   "titulo": "La Bestia Bajo Fuego",
+   "original": "The Beast",
+   "fecha": "2027-01-07",
+   "fechas": {
+    "CC": "2027-01-07",
+    "CP": "2027-01-07"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/the-beast",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2398-la-bestia-bajo-fuego"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/a26f9107-fd4f-4e16-a932-93657ad0c2a3/media/Poster?width=420"
+  },
+  {
+   "clave": "la-escapadita-de-mama",
+   "titulo": "La Escapadita de Mamá",
+   "original": "",
+   "fecha": "2027-01-07",
+   "fechas": {
+    "CC": "2027-01-07",
+    "CP": "2027-01-07"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/la-escapadita-de-mama",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2397-la-escapadita-de-mama"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/fe38ae06-a483-430e-af29-0f75728ebe2d/media/Poster?width=420"
+  },
+  {
+   "clave": "werwulf",
+   "titulo": "Werwulf",
+   "original": "",
+   "fecha": "2027-01-07",
+   "fechas": {
+    "CC": "2027-01-07",
+    "CP": "2027-01-07"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/werwulf",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2241-werwulf"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/0f913ce3-413f-42fc-8072-976620182925/media/Poster?width=420"
+  },
+  {
+   "clave": "hijos-de-sangre-y-hueso",
+   "titulo": "Hijos de Sangre y Hueso",
+   "original": "Children of Blood and Bone",
+   "fecha": "2027-01-14",
+   "fechas": {
+    "CC": "2027-01-21",
+    "CP": "2027-01-14"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/children-of-blood-and-bone",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2239-hijos-de-sangre-y-hueso"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/5a59effe-042e-4cb6-b92c-9470c8aee63a/media/Poster?width=420"
+  },
+  {
+   "clave": "la-bola-negra",
+   "titulo": "La Bola Negra",
+   "original": "",
+   "fecha": "2027-01-14",
+   "fechas": {
+    "CC": "2027-01-14",
+    "CP": "2027-01-14"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/la-bola-negra",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2362-la-bola-negra"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/8acaa107-1844-4cd9-a458-f316aac7a202/media/Poster?width=420"
+  },
+  {
+   "clave": "mu-ki-ra",
+   "titulo": "Mu-Ki-Ra",
+   "original": "",
+   "fecha": "2027-01-14",
+   "fechas": {
+    "CC": "2027-01-14",
+    "CP": "2027-01-14"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/mu-ki-ra",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2404-mu-ki-ra"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/94dcce64-bef0-48f9-bf0e-e1bd90a8d7ce/media/Poster?width=420"
+  },
+  {
+   "clave": "rally",
+   "titulo": "Rally",
+   "original": "",
+   "fecha": "2027-01-14",
+   "fechas": {
+    "CP": "2027-01-14"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2309-rally"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2309.jpg"
+  },
+  {
+   "clave": "the-beekeeper-2",
+   "titulo": "The Beekeeper 2",
+   "original": "",
+   "fecha": "2027-01-14",
+   "fechas": {
+    "CP": "2027-01-14"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2403-the-beekeeper-2"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2403.jpg"
+  },
+  {
+   "clave": "artificial",
+   "titulo": "Artificial",
+   "original": "",
+   "fecha": "2027-01-21",
+   "fechas": {
+    "CC": "2027-01-21",
+    "CP": "2027-01-21"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/artificial",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2427-artificial"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/02c0c4fc-8044-4b62-99a7-a76cffc3a21a/media/Poster?width=420"
+  },
+  {
+   "clave": "el-gran-debut",
+   "titulo": "El Gran Debut",
+   "original": "The Debut",
+   "fecha": "2027-01-21",
+   "fechas": {
+    "CC": "2027-01-21",
+    "CP": "2027-01-21"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/the-debut",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2414-el-gran-debut"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/b878e9a1-9625-4867-aa57-71a0185a2fbe/media/Poster?width=420"
+  },
+  {
+   "clave": "elsinore",
+   "titulo": "Elsinore",
+   "original": "",
+   "fecha": "2027-01-21",
+   "fechas": {
+    "CP": "2027-01-21"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2359-elsinore"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2359.jpg"
+  },
+  {
+   "clave": "puedes-verlo-todo",
+   "titulo": "Puedes Verlo Todo",
+   "original": "",
+   "fecha": "2027-01-21",
+   "fechas": {
+    "CP": "2027-01-21"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2422-puedes-verlo-todo"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2422.jpg"
+  },
+  {
+   "clave": "rio",
+   "titulo": "Río",
+   "original": "River",
+   "fecha": "2027-01-21",
+   "fechas": {
+    "CC": "2027-01-21",
+    "CP": "2027-01-21"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/river",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2423-rio-nadie-escuchara-tus-gritos"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/d67cbcfc-0d33-4725-a31a-de5cd9500ebb/media/Poster?width=420"
+  },
+  {
+   "clave": "tafiti-y-sus-amigos",
+   "titulo": "Tafiti y sus Amigos",
+   "original": "Tafiti: Across the Desert",
+   "fecha": "2027-01-21",
+   "fechas": {
+    "CC": "2027-01-21",
+    "CP": "2027-01-21"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/tafiti-across-the-desert",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2281-tafiti-aventura-en-el-desierto"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/a8e15db6-0a08-45ac-80f9-2da8d856b8eb/media/Poster?width=420"
+  },
+  {
+   "clave": "tigre-de-papel",
+   "titulo": "Tigre de Papel",
+   "original": "",
+   "fecha": "2027-01-21",
+   "fechas": {
+    "CP": "2027-01-21"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2400-tigre-de-papel"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2400.jpg"
+  },
+  {
+   "clave": "bruja-en-la-noche-santa",
+   "titulo": "Bruja en la Noche Santa",
+   "original": "",
+   "fecha": "2027-01-28",
+   "fechas": {
+    "CP": "2027-01-28"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2421-bruja-en-la-noche-santa"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2421.jpg"
+  },
+  {
+   "clave": "grin-el-juego-de-la-ouija",
+   "titulo": "Grin: El Juego de la Ouija",
+   "original": "Grin",
+   "fecha": "2027-01-28",
+   "fechas": {
+    "CC": "2027-01-28",
+    "CP": "2027-01-28"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/grin",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2412-grin-el-juego-de-la-ouija"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/d621b6d5-b86d-470f-878a-6337cb6acbcd/media/Poster?width=420"
+  },
+  {
+   "clave": "hershey",
+   "titulo": "Hershey",
+   "original": "",
+   "fecha": "2027-01-28",
+   "fechas": {
+    "CP": "2027-01-28"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2415-hershey"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2415.jpg"
+  },
+  {
+   "clave": "kraken-terror-en-lo-profundo",
+   "titulo": "Kraken: Terror en lo Profundo",
+   "original": "",
+   "fecha": "2027-01-28",
+   "fechas": {
+    "CP": "2027-01-28"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2348-kraken-terror-en-lo-profundo"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2348.jpg"
+  },
+  {
+   "clave": "la-era-de-hielo-mundo-de-lava",
+   "titulo": "La Era de Hielo: Mundo de Lava",
+   "original": "",
+   "fecha": "2027-01-28",
+   "fechas": {
+    "CP": "2027-01-28"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2417-la-era-de-hielo-mundo-de-lava"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2417.jpg"
+  },
+  {
+   "clave": "rastro-mortal",
+   "titulo": "Rastro Mortal",
+   "original": "",
+   "fecha": "2027-01-28",
+   "fechas": {
+    "CP": "2027-01-28"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2349-rastro-mortal"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2349.jpg"
+  },
+  {
+   "clave": "rose",
+   "titulo": "Rose",
+   "original": "",
+   "fecha": "2027-01-28",
+   "fechas": {
+    "CP": "2027-01-28"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2409-rose"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2409.jpg"
+  },
+  {
+   "clave": "arnie-barney",
+   "titulo": "Arnie & Barney",
+   "original": "",
+   "fecha": "2027-02-04",
+   "fechas": {
+    "CP": "2027-02-04"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2387-arnie-barney"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2387.jpg"
+  },
+  {
+   "clave": "daniel-y-el-horno-de-fuego",
+   "titulo": "Daniel y el Horno de Fuego",
+   "original": "",
+   "fecha": "2027-02-04",
+   "fechas": {
+    "CP": "2027-02-04"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2416-daniel-y-el-horno-de-fuego"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2416.jpg"
+  },
+  {
+   "clave": "el-sentido-de-la-vida",
+   "titulo": "El Sentido de la Vida",
+   "original": "",
+   "fecha": "2027-02-04",
+   "fechas": {
+    "CP": "2027-02-04"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2410-el-sentido-de-la-vida"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2410.jpg"
+  },
+  {
+   "clave": "nunca-olvides-que-te-quiero",
+   "titulo": "Nunca Olvides que te Quiero",
+   "original": "",
+   "fecha": "2027-02-04",
+   "fechas": {
+    "CP": "2027-02-04"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2329-nunca-olvides-que-te-quiero"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2329.jpg"
+  },
+  {
+   "clave": "sanguine",
+   "titulo": "Sanguine",
+   "original": "",
+   "fecha": "2027-02-04",
+   "fechas": {
+    "CP": "2027-02-04"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2396-sanguine"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2396.jpg"
+  },
+  {
+   "clave": "el-nacimiento-de-cristo",
+   "titulo": "El Nacimiento de Cristo",
+   "original": "",
+   "fecha": "2027-02-11",
+   "fechas": {
+    "CP": "2027-02-11"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2395-el-nacimiento-de-cristo"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2395.jpg"
+  },
+  {
+   "clave": "fjord",
+   "titulo": "Fjord",
+   "original": "",
+   "fecha": "2027-02-11",
+   "fechas": {
+    "CP": "2027-02-11"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2401-fjord"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2401.jpg"
+  },
+  {
+   "clave": "narnia-el-sobrino-del-mago",
+   "titulo": "Narnia: El Sobrino del Mago",
+   "original": "",
+   "fecha": "2027-02-11",
+   "fechas": {
+    "CP": "2027-02-11"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2386-narnia-el-sobrino-del-mago"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2386.jpg"
+  },
+  {
+   "clave": "gohan",
+   "titulo": "Gohan",
+   "original": "",
+   "fecha": "2027-02-18",
+   "fechas": {
+    "CP": "2027-02-18"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2373-gohan"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2373.jpg"
+  },
+  {
+   "clave": "monstruo-gentil",
+   "titulo": "Monstruo Gentil",
+   "original": "",
+   "fecha": "2027-02-18",
+   "fechas": {
+    "CP": "2027-02-18"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2411-monstruo-gentil"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2411.jpg"
+  },
+  {
+   "clave": "buffalo-kids",
+   "titulo": "Buffalo Kids",
+   "original": "",
+   "fecha": "2027-02-25",
+   "fechas": {
+    "CP": "2027-02-25"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2319-buffalo-kids"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2319.jpg"
+  },
+  {
+   "clave": "cocomelon",
+   "titulo": "Cocomelon: La Película",
+   "original": "",
+   "fecha": "2027-02-25",
+   "fechas": {
+    "CP": "2027-02-25"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2267-cocomelon-la-pelicula"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2267.jpg"
+  },
+  {
+   "clave": "k-pop-el-sueno-comienza",
+   "titulo": "K-Pop: El Sueño Comienza",
+   "original": "",
+   "fecha": "2027-02-25",
+   "fechas": {
+    "CP": "2027-02-25"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2394-k-pop-el-sueno-comienza"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2394.jpg"
+  },
+  {
+   "clave": "el-caso-de-thomas-crown",
+   "titulo": "El Caso de Thomas Crown",
+   "original": "",
+   "fecha": "2027-03-04",
+   "fechas": {
+    "CP": "2027-03-04"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2402-el-caso-de-thomas-crown"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2402.jpg"
+  },
+  {
+   "clave": "gatto",
+   "titulo": "Gatto",
+   "original": "",
+   "fecha": "2027-03-04",
+   "fechas": {
+    "CP": "2027-03-04"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2426-gatto"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2426.jpg"
+  },
+  {
+   "clave": "el-exorcista-martires",
+   "titulo": "El Exorcista: Mártires",
+   "original": "",
+   "fecha": "2027-03-11",
+   "fechas": {
+    "CP": "2027-03-11"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2345-el-exorcista-martires"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2345.jpg"
+  },
+  {
+   "clave": "el-ruisenor",
+   "titulo": "El Ruiseñor",
+   "original": "",
+   "fecha": "2027-03-18",
+   "fechas": {
+    "CP": "2027-03-18"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2424-el-ruisenor"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2424.jpg"
+  },
+  {
+   "clave": "sonic-4",
+   "titulo": "Sonic 4 la Película",
+   "original": "",
+   "fecha": "2027-03-18",
+   "fechas": {
+    "CP": "2027-03-18"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2407-sonic-4-la-pelicula"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2407.jpg"
+  },
+  {
+   "clave": "godzilla-y-kong-supernova",
+   "titulo": "Godzilla y Kong: Supernova",
+   "original": "",
+   "fecha": "2027-03-25",
+   "fechas": {
+    "CP": "2027-03-25"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2408-godzilla-y-kong-supernova"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2408.jpg"
+  },
+  {
+   "clave": "panico-controlado",
+   "titulo": "Pánico Controlado",
+   "original": "",
+   "fecha": "2027-04-08",
+   "fechas": {
+    "CP": "2027-04-08"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2405-panico-controlado"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2405.jpg"
+  },
+  {
+   "clave": "conectados",
+   "titulo": "Conectados",
+   "original": "",
+   "fecha": "2027-04-15",
+   "fechas": {
+    "CP": "2027-04-15"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2418-conectados"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2418.jpg"
+  },
+  {
+   "clave": "the-legend-of-zelda",
+   "titulo": "The Legend of Zelda",
+   "original": "",
+   "fecha": "2027-04-29",
+   "fechas": {
+    "CP": "2027-04-29"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2420-the-legend-of-zelda"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2420.jpg"
+  },
+  {
+   "clave": "todo-menos-fantasmas",
+   "titulo": "Todo Menos Fantasmas",
+   "original": "",
+   "fecha": "2027-05-06",
+   "fechas": {
+    "CP": "2027-05-06"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2428-todo-menos-fantasmas"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2428.jpg"
+  },
+  {
+   "clave": "como-entrenar-a-tu-dragon-2",
+   "titulo": "Cómo Entrenar a tu Dragón 2",
+   "original": "",
+   "fecha": "2027-05-20",
+   "fechas": {
+    "CP": "2027-05-20"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2413-como-entrenar-a-tu-dragon-2"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2413.jpg"
+  },
+  {
+   "clave": "spider-man-mas-alla-del-spiderverso",
+   "titulo": "Spider Man: Mas Allá del Spiderverso",
+   "original": "",
+   "fecha": "2027-06-17",
+   "fechas": {
+    "CP": "2027-06-17"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2406-spider-man-mas-alla-del-spiderverso"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2406.jpg"
+  },
+  {
+   "clave": "shrek-5",
+   "titulo": "Shrek 5",
+   "original": "",
+   "fecha": "2027-07-01",
+   "fechas": {
+    "CP": "2027-07-01"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2425-shrek-5"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2425.jpg"
+  }
+ ],
+ "crudas": [
+  {
+   "cine": "CP",
+   "titulo": "COBARDE",
+   "fecha": "2027-01-01",
+   "img": "https://storage.googleapis.com/pantallas-prod/2375.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2375-cobarde"
+  },
+  {
+   "cine": "CP",
+   "titulo": "MAESTROS DEL CRIMEN",
+   "fecha": "2027-01-01",
+   "img": "https://storage.googleapis.com/pantallas-prod/2399.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2399-maestros-del-crimen"
+  },
+  {
+   "cine": "CP",
+   "titulo": "ANGRY BIRDS 3 LA PELÍCULA",
+   "fecha": "2027-01-07",
+   "img": "https://storage.googleapis.com/pantallas-prod/2198.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2198-angry-birds-3-la-pelicula"
+  },
+  {
+   "cine": "CP",
+   "titulo": "WERWULF",
+   "fecha": "2027-01-07",
+   "img": "https://storage.googleapis.com/pantallas-prod/2241.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2241-werwulf"
+  },
+  {
+   "cine": "CP",
+   "titulo": "LA ESCAPADITA DE MAMÁ",
+   "fecha": "2027-01-07",
+   "img": "https://storage.googleapis.com/pantallas-prod/2397.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2397-la-escapadita-de-mama"
+  },
+  {
+   "cine": "CP",
+   "titulo": "LA BESTIA BAJO FUEGO",
+   "fecha": "2027-01-07",
+   "img": "https://storage.googleapis.com/pantallas-prod/2398.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2398-la-bestia-bajo-fuego"
+  },
+  {
+   "cine": "CP",
+   "titulo": "HIJOS DE SANGRE Y HUESO",
+   "fecha": "2027-01-14",
+   "img": "https://storage.googleapis.com/pantallas-prod/2239.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2239-hijos-de-sangre-y-hueso"
+  },
+  {
+   "cine": "CP",
+   "titulo": "RALLY",
+   "fecha": "2027-01-14",
+   "img": "https://storage.googleapis.com/pantallas-prod/2309.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2309-rally"
+  },
+  {
+   "cine": "CP",
+   "titulo": "LA BOLA NEGRA",
+   "fecha": "2027-01-14",
+   "img": "https://storage.googleapis.com/pantallas-prod/2362.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2362-la-bola-negra"
+  },
+  {
+   "cine": "CP",
+   "titulo": "THE BEEKEEPER 2",
+   "fecha": "2027-01-14",
+   "img": "https://storage.googleapis.com/pantallas-prod/2403.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2403-the-beekeeper-2"
+  },
+  {
+   "cine": "CP",
+   "titulo": "MU-KI-RA",
+   "fecha": "2027-01-14",
+   "img": "https://storage.googleapis.com/pantallas-prod/2404.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2404-mu-ki-ra"
+  },
+  {
+   "cine": "CP",
+   "titulo": "TAFITI: AVENTURA EN EL DESIERTO",
+   "fecha": "2027-01-21",
+   "img": "https://storage.googleapis.com/pantallas-prod/2281.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2281-tafiti-aventura-en-el-desierto"
+  },
+  {
+   "cine": "CP",
+   "titulo": "ELSINORE",
+   "fecha": "2027-01-21",
+   "img": "https://storage.googleapis.com/pantallas-prod/2359.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2359-elsinore"
+  },
+  {
+   "cine": "CP",
+   "titulo": "TIGRE DE PAPEL",
+   "fecha": "2027-01-21",
+   "img": "https://storage.googleapis.com/pantallas-prod/2400.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2400-tigre-de-papel"
+  },
+  {
+   "cine": "CP",
+   "titulo": "EL GRAN DEBUT",
+   "fecha": "2027-01-21",
+   "img": "https://storage.googleapis.com/pantallas-prod/2414.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2414-el-gran-debut"
+  },
+  {
+   "cine": "CP",
+   "titulo": "PUEDES VERLO TODO",
+   "fecha": "2027-01-21",
+   "img": "https://storage.googleapis.com/pantallas-prod/2422.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2422-puedes-verlo-todo"
+  },
+  {
+   "cine": "CP",
+   "titulo": "RÍO: NADIE ESCUCHARÁ TUS GRITOS",
+   "fecha": "2027-01-21",
+   "img": "https://storage.googleapis.com/pantallas-prod/2423.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2423-rio-nadie-escuchara-tus-gritos"
+  },
+  {
+   "cine": "CP",
+   "titulo": "ARTIFICIAL",
+   "fecha": "2027-01-21",
+   "img": "https://storage.googleapis.com/pantallas-prod/2427.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2427-artificial"
+  },
+  {
+   "cine": "CP",
+   "titulo": "KRAKEN: TERROR EN LO PROFUNDO",
+   "fecha": "2027-01-28",
+   "img": "https://storage.googleapis.com/pantallas-prod/2348.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2348-kraken-terror-en-lo-profundo"
+  },
+  {
+   "cine": "CP",
+   "titulo": "RASTRO MORTAL",
+   "fecha": "2027-01-28",
+   "img": "https://storage.googleapis.com/pantallas-prod/2349.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2349-rastro-mortal"
+  },
+  {
+   "cine": "CP",
+   "titulo": "ROSE",
+   "fecha": "2027-01-28",
+   "img": "https://storage.googleapis.com/pantallas-prod/2409.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2409-rose"
+  },
+  {
+   "cine": "CP",
+   "titulo": "GRIN: EL JUEGO DE LA OUIJA",
+   "fecha": "2027-01-28",
+   "img": "https://storage.googleapis.com/pantallas-prod/2412.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2412-grin-el-juego-de-la-ouija"
+  },
+  {
+   "cine": "CP",
+   "titulo": "HERSHEY",
+   "fecha": "2027-01-28",
+   "img": "https://storage.googleapis.com/pantallas-prod/2415.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2415-hershey"
+  },
+  {
+   "cine": "CP",
+   "titulo": "LA ERA DE HIELO: MUNDO DE LAVA",
+   "fecha": "2027-01-28",
+   "img": "https://storage.googleapis.com/pantallas-prod/2417.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2417-la-era-de-hielo-mundo-de-lava"
+  },
+  {
+   "cine": "CP",
+   "titulo": "BRUJA EN LA NOCHE SANTA",
+   "fecha": "2027-01-28",
+   "img": "https://storage.googleapis.com/pantallas-prod/2421.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2421-bruja-en-la-noche-santa"
+  },
+  {
+   "cine": "CP",
+   "titulo": "NUNCA OLVIDES QUE TE QUIERO",
+   "fecha": "2027-02-04",
+   "img": "https://storage.googleapis.com/pantallas-prod/2329.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2329-nunca-olvides-que-te-quiero"
+  },
+  {
+   "cine": "CP",
+   "titulo": "ARNIE & BARNEY",
+   "fecha": "2027-02-04",
+   "img": "https://storage.googleapis.com/pantallas-prod/2387.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2387-arnie-barney"
+  },
+  {
+   "cine": "CP",
+   "titulo": "SANGUINE",
+   "fecha": "2027-02-04",
+   "img": "https://storage.googleapis.com/pantallas-prod/2396.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2396-sanguine"
+  },
+  {
+   "cine": "CP",
+   "titulo": "EL SENTIDO DE LA VIDA",
+   "fecha": "2027-02-04",
+   "img": "https://storage.googleapis.com/pantallas-prod/2410.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2410-el-sentido-de-la-vida"
+  },
+  {
+   "cine": "CP",
+   "titulo": "DANIEL Y EL HORNO DE FUEGO",
+   "fecha": "2027-02-04",
+   "img": "https://storage.googleapis.com/pantallas-prod/2416.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2416-daniel-y-el-horno-de-fuego"
+  },
+  {
+   "cine": "CP",
+   "titulo": "NARNIA: EL SOBRINO DEL MAGO",
+   "fecha": "2027-02-11",
+   "img": "https://storage.googleapis.com/pantallas-prod/2386.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2386-narnia-el-sobrino-del-mago"
+  },
+  {
+   "cine": "CP",
+   "titulo": "EL NACIMIENTO DE CRISTO",
+   "fecha": "2027-02-11",
+   "img": "https://storage.googleapis.com/pantallas-prod/2395.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2395-el-nacimiento-de-cristo"
+  },
+  {
+   "cine": "CP",
+   "titulo": "FJORD",
+   "fecha": "2027-02-11",
+   "img": "https://storage.googleapis.com/pantallas-prod/2401.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2401-fjord"
+  },
+  {
+   "cine": "CP",
+   "titulo": "GOHAN",
+   "fecha": "2027-02-18",
+   "img": "https://storage.googleapis.com/pantallas-prod/2373.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2373-gohan"
+  },
+  {
+   "cine": "CP",
+   "titulo": "MONSTRUO GENTIL",
+   "fecha": "2027-02-18",
+   "img": "https://storage.googleapis.com/pantallas-prod/2411.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2411-monstruo-gentil"
+  },
+  {
+   "cine": "CP",
+   "titulo": "COCOMELON: LA PELÍCULA",
+   "fecha": "2027-02-25",
+   "img": "https://storage.googleapis.com/pantallas-prod/2267.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2267-cocomelon-la-pelicula"
+  },
+  {
+   "cine": "CP",
+   "titulo": "BUFFALO KIDS",
+   "fecha": "2027-02-25",
+   "img": "https://storage.googleapis.com/pantallas-prod/2319.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2319-buffalo-kids"
+  },
+  {
+   "cine": "CP",
+   "titulo": "K-POP: EL SUEÑO COMIENZA",
+   "fecha": "2027-02-25",
+   "img": "https://storage.googleapis.com/pantallas-prod/2394.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2394-k-pop-el-sueno-comienza"
+  },
+  {
+   "cine": "CP",
+   "titulo": "El CASO DE THOMAS CROWN",
+   "fecha": "2027-03-04",
+   "img": "https://storage.googleapis.com/pantallas-prod/2402.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2402-el-caso-de-thomas-crown"
+  },
+  {
+   "cine": "CP",
+   "titulo": "GATTO",
+   "fecha": "2027-03-04",
+   "img": "https://storage.googleapis.com/pantallas-prod/2426.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2426-gatto"
+  },
+  {
+   "cine": "CP",
+   "titulo": "EL EXORCISTA: MÁRTIRES",
+   "fecha": "2027-03-11",
+   "img": "https://storage.googleapis.com/pantallas-prod/2345.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2345-el-exorcista-martires"
+  },
+  {
+   "cine": "CP",
+   "titulo": "SONIC 4 LA PELÍCULA",
+   "fecha": "2027-03-18",
+   "img": "https://storage.googleapis.com/pantallas-prod/2407.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2407-sonic-4-la-pelicula"
+  },
+  {
+   "cine": "CP",
+   "titulo": "EL RUISEÑOR",
+   "fecha": "2027-03-18",
+   "img": "https://storage.googleapis.com/pantallas-prod/2424.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2424-el-ruisenor"
+  },
+  {
+   "cine": "CP",
+   "titulo": "GODZILLA Y KONG: SUPERNOVA",
+   "fecha": "2027-03-25",
+   "img": "https://storage.googleapis.com/pantallas-prod/2408.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2408-godzilla-y-kong-supernova"
+  },
+  {
+   "cine": "CP",
+   "titulo": "PÁNICO CONTROLADO",
+   "fecha": "2027-04-08",
+   "img": "https://storage.googleapis.com/pantallas-prod/2405.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2405-panico-controlado"
+  },
+  {
+   "cine": "CP",
+   "titulo": "CONECTADOS",
+   "fecha": "2027-04-15",
+   "img": "https://storage.googleapis.com/pantallas-prod/2418.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2418-conectados"
+  },
+  {
+   "cine": "CP",
+   "titulo": "THE LEGEND OF ZELDA",
+   "fecha": "2027-04-29",
+   "img": "https://storage.googleapis.com/pantallas-prod/2420.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2420-the-legend-of-zelda"
+  },
+  {
+   "cine": "CP",
+   "titulo": "TODO MENOS FANTASMAS",
+   "fecha": "2027-05-06",
+   "img": "https://storage.googleapis.com/pantallas-prod/2428.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2428-todo-menos-fantasmas"
+  },
+  {
+   "cine": "CP",
+   "titulo": "CÓMO ENTRENAR A TU DRAGÓN 2",
+   "fecha": "2027-05-20",
+   "img": "https://storage.googleapis.com/pantallas-prod/2413.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2413-como-entrenar-a-tu-dragon-2"
+  },
+  {
+   "cine": "CP",
+   "titulo": "SPIDER MAN: MAS ALLÁ DEL SPIDERVERSO",
+   "fecha": "2027-06-17",
+   "img": "https://storage.googleapis.com/pantallas-prod/2406.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2406-spider-man-mas-alla-del-spiderverso"
+  },
+  {
+   "cine": "CP",
+   "titulo": "SHREK 5",
+   "fecha": "2027-07-01",
+   "img": "https://storage.googleapis.com/pantallas-prod/2425.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2425-shrek-5"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Maestros del Crimen",
+   "original": "A Talent For Murder",
+   "fecha": "2027-01-01",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/51558f8b-c431-4876-91f3-bf0d140d0c52/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/a-talent-for-murder"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Cobarde",
+   "original": "Coward",
+   "fecha": "2027-01-01",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/50ef1013-16cf-4ee4-936c-83a957aaa16c/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/coward"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Angry Birds 3",
+   "original": "Angry Birds 3",
+   "fecha": "2027-01-07",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/01e077b9-69b0-4454-bd4b-2a24ecd5173c/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/angry-birds-3"
+  },
+  {
+   "cine": "CC",
+   "titulo": "La Escapadita de Mamá",
+   "original": "La Escapadita de Mamá",
+   "fecha": "2027-01-07",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/fe38ae06-a483-430e-af29-0f75728ebe2d/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/la-escapadita-de-mama"
+  },
+  {
+   "cine": "CC",
+   "titulo": "La Bestia Bajo Fuego",
+   "original": "The Beast",
+   "fecha": "2027-01-07",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/a26f9107-fd4f-4e16-a932-93657ad0c2a3/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/the-beast"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Werwulf",
+   "original": "Werwulf",
+   "fecha": "2027-01-07",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/0f913ce3-413f-42fc-8072-976620182925/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/werwulf"
+  },
+  {
+   "cine": "CC",
+   "titulo": "La Bola Negra",
+   "original": "La Bola Negra",
+   "fecha": "2027-01-14",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/8acaa107-1844-4cd9-a458-f316aac7a202/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/la-bola-negra"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Mu-Ki-Ra",
+   "original": "Mu-Ki-Ra",
+   "fecha": "2027-01-14",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/94dcce64-bef0-48f9-bf0e-e1bd90a8d7ce/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/mu-ki-ra"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Artificial",
+   "original": "Artificial",
+   "fecha": "2027-01-21",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/02c0c4fc-8044-4b62-99a7-a76cffc3a21a/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/artificial"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Hijos de Sangre y Hueso",
+   "original": "Children of Blood and Bone",
+   "fecha": "2027-01-21",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/5a59effe-042e-4cb6-b92c-9470c8aee63a/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/children-of-blood-and-bone"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Río",
+   "original": "River",
+   "fecha": "2027-01-21",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/d67cbcfc-0d33-4725-a31a-de5cd9500ebb/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/river"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Tafiti y sus Amigos",
+   "original": "Tafiti: Across the Desert",
+   "fecha": "2027-01-21",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/a8e15db6-0a08-45ac-80f9-2da8d856b8eb/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/tafiti-across-the-desert"
+  },
+  {
+   "cine": "CC",
+   "titulo": "El Gran Debut",
+   "original": "The Debut",
+   "fecha": "2027-01-21",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/b878e9a1-9625-4867-aa57-71a0185a2fbe/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/the-debut"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Grin: El Juego de la Ouija",
+   "original": "Grin",
+   "fecha": "2027-01-28",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/d621b6d5-b86d-470f-878a-6337cb6acbcd/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/grin"
+  }
+ ]
+}

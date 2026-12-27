@@ -1,0 +1,7 @@
+{
+  "name": "nosotros",
+  "private": true,
+  "type": "module",
+  "scripts": { "avisos": "node scripts/avisos.mjs", "peliculas": "node scripts/peliculas.mjs" },
+  "dependencies": { "firebase-admin": "^14.7.0", "web-push": "^4.0.0", "puppeteer-core": "^26.3.0" }
+}

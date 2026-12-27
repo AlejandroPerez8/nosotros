@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function nosotros() {
+      return request.auth != null && request.auth.uid in ['UID_1', 'UID_2'];
+    }
+    function comunes(col) {
+      return col in ['eventos', 'planes', 'membresias', 'votos', 'fotos', 'fotosGrandes', 'resumen'];
+    }
+    match /{col}/{id} {
+      allow read, write: if nosotros() && comunes(col);
+    }
+    // Lo ven los dos, pero cada uno solo cambia lo suyo.
+    match /usuarios/{uid} {
+      allow read: if nosotros();
+      allow write: if nosotros() && request.auth.uid == uid;
+    }
+    match /ubicaciones/{uid} {
+      allow read: if nosotros();
+      allow write: if nosotros() && request.auth.uid == uid;
+    }
+    match /suscripciones/{id} {
+      allow create, update: if nosotros() && request.resource.data.uid == request.auth.uid;
+    }
+    match /config/{id} {
+      allow read: if nosotros();
+    }
+    // Lo demás (privado, avisosEnviados) queda cerrado para los celulares.
+  }
+}
