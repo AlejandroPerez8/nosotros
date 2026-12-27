@@ -64,7 +64,9 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const r = combinar(JSON.parse(fs.readFileSync(ruta, 'utf8')), frescas, hoy);
   fs.writeFileSync(ruta, JSON.stringify(r, null, 1));
   const { crudas, ...publico } = r;
-  await firestore().doc('resumen/pelis').set({ json: JSON.stringify(publico) });
+  const db = firestore();
+  if (db) await db.doc('resumen/pelis').set({ json: JSON.stringify(publico) });
+  else console.log('::notice::Falta el secreto FIREBASE_SERVICE_ACCOUNT; la lista quedó solo en el repositorio.');
   console.log(r.pelis.length, 'películas en total');
   process.exit(0);
 }

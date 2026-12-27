@@ -45,7 +45,9 @@ export async function correr(db, push, { hoy, minutos }, sitio) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const db = firestore();
+  if (!db) { console.log('::notice::Falta el secreto FIREBASE_SERVICE_ACCOUNT; no hay nada que enviar todavía.'); process.exit(0); }
   const [dueno, repo] = (process.env.GITHUB_REPOSITORY || 'ejemplo/nosotros').split('/');
-  console.log(await correr(firestore(), webpush, enColombia(), `https://${dueno.toLowerCase()}.github.io/${repo}/`));
+  console.log(await correr(db, webpush, enColombia(), `https://${dueno.toLowerCase()}.github.io/${repo}/`));
   process.exit(0);
 }

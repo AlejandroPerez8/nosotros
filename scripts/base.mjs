@@ -3,7 +3,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 
 export function firestore() {
   const t = process.env.FIREBASE_SERVICE_ACCOUNT;
-  if (!t) { console.error('Falta el secreto FIREBASE_SERVICE_ACCOUNT en GitHub (Settings > Secrets and variables > Actions).'); process.exit(1); }
+  if (!t) return null; // todavía no se ha conectado Firebase
   let cuenta;
   try { cuenta = JSON.parse(t); } catch { console.error('FIREBASE_SERVICE_ACCOUNT no es un JSON válido. Pega el archivo completo.'); process.exit(1); }
   initializeApp({ credential: cert(cuenta) });
