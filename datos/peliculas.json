@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T18:30:00.000Z",
+ "actualizado": "2026-12-27T22:19:27.687Z",
  "fuentes": {
   "CP": "2026-12-27",
   "CC": "2026-12-27"
@@ -143,15 +143,17 @@
   {
    "clave": "rally",
    "titulo": "Rally",
-   "original": "",
+   "original": "Rally: From Paris to the Pyramids",
    "fecha": "2027-01-14",
    "fechas": {
+    "CC": "2027-01-28",
     "CP": "2027-01-14"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/rally-from-paris-to-the-pyramids",
     "CP": "https://www.cineprox.com/detalle-pelicula/2309-rally"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2309.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/7d50974d-c5f1-4de4-8525-507767c38173/media/Poster?width=420"
   },
   {
    "clave": "the-beekeeper-2",
@@ -202,12 +204,14 @@
    "original": "",
    "fecha": "2027-01-21",
    "fechas": {
+    "CC": "2027-02-04",
     "CP": "2027-01-21"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/elsinore",
     "CP": "https://www.cineprox.com/detalle-pelicula/2359-elsinore"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2359.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/6675e3fa-ed90-4217-89e3-3b4bf99460dc/media/Poster?width=420"
   },
   {
    "clave": "puedes-verlo-todo",
@@ -255,15 +259,17 @@
   {
    "clave": "tigre-de-papel",
    "titulo": "Tigre de Papel",
-   "original": "",
+   "original": "Paper Tiger",
    "fecha": "2027-01-21",
    "fechas": {
+    "CC": "2027-01-28",
     "CP": "2027-01-21"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/paper-tiger",
     "CP": "https://www.cineprox.com/detalle-pelicula/2400-tigre-de-papel"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2400.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/ff38ad15-fac2-4bd0-a541-f5b3b4111cce/media/Poster?width=420"
   },
   {
    "clave": "bruja-en-la-noche-santa",
@@ -299,38 +305,44 @@
    "original": "",
    "fecha": "2027-01-28",
    "fechas": {
+    "CC": "2027-01-28",
     "CP": "2027-01-28"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/hershey",
     "CP": "https://www.cineprox.com/detalle-pelicula/2415-hershey"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2415.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/b8b07849-37a2-4a0b-935f-c7f13c0d02fc/media/Poster?width=420"
   },
   {
    "clave": "kraken-terror-en-lo-profundo",
-   "titulo": "Kraken: Terror en lo Profundo",
-   "original": "",
+   "titulo": "Kraken Terror en lo Profundo",
+   "original": "Kraken",
    "fecha": "2027-01-28",
    "fechas": {
+    "CC": "2027-01-28",
     "CP": "2027-01-28"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/kraken",
     "CP": "https://www.cineprox.com/detalle-pelicula/2348-kraken-terror-en-lo-profundo"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2348.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/acae6a52-94ae-4c00-82fd-a8522007ce31/media/Poster?width=420"
   },
   {
    "clave": "la-era-de-hielo-mundo-de-lava",
    "titulo": "La Era de Hielo: Mundo de Lava",
-   "original": "",
+   "original": "Ice Age: Boiling Point",
    "fecha": "2027-01-28",
    "fechas": {
+    "CC": "2027-01-28",
     "CP": "2027-01-28"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/ice-age-boiling-point",
     "CP": "https://www.cineprox.com/detalle-pelicula/2417-la-era-de-hielo-mundo-de-lava"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2417.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/9981a391-25e1-4ae6-b313-bef0a8aac324/media/Poster?width=420"
   },
   {
    "clave": "rastro-mortal",
@@ -351,12 +363,14 @@
    "original": "",
    "fecha": "2027-01-28",
    "fechas": {
+    "CC": "2027-01-28",
     "CP": "2027-01-28"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/rose",
     "CP": "https://www.cineprox.com/detalle-pelicula/2409-rose"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2409.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/8e05c56b-d4f9-4953-b21e-cf2515f2dc05/media/Poster?width=420"
   },
   {
    "clave": "arnie-barney",
@@ -387,15 +401,17 @@
   {
    "clave": "el-sentido-de-la-vida",
    "titulo": "El Sentido de la Vida",
-   "original": "",
+   "original": "Soudain",
    "fecha": "2027-02-04",
    "fechas": {
+    "CC": "2027-02-04",
     "CP": "2027-02-04"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/soudain",
     "CP": "https://www.cineprox.com/detalle-pelicula/2410-el-sentido-de-la-vida"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2410.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/94934fcd-8291-4242-b812-4fa7ec26672d/media/Poster?width=420"
   },
   {
    "clave": "nunca-olvides-que-te-quiero",
@@ -416,25 +432,29 @@
    "original": "",
    "fecha": "2027-02-04",
    "fechas": {
+    "CC": "2027-02-04",
     "CP": "2027-02-04"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/sanguine",
     "CP": "https://www.cineprox.com/detalle-pelicula/2396-sanguine"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2396.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/7d1d3e5e-f1e2-4427-8629-e0fd92f53c9f/media/Poster?width=420"
   },
   {
    "clave": "el-nacimiento-de-cristo",
    "titulo": "El Nacimiento de Cristo",
-   "original": "",
+   "original": "ZERO A.D.: The Birth of Christ",
    "fecha": "2027-02-11",
    "fechas": {
+    "CC": "2027-02-11",
     "CP": "2027-02-11"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/zero-a-d-the-birth-of-christ",
     "CP": "https://www.cineprox.com/detalle-pelicula/2395-el-nacimiento-de-cristo"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2395.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/2049a4d4-a26d-4130-a3d6-18141ea93662/media/Poster?width=420"
   },
   {
    "clave": "fjord",
@@ -442,25 +462,29 @@
    "original": "",
    "fecha": "2027-02-11",
    "fechas": {
+    "CC": "2027-02-11",
     "CP": "2027-02-11"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/fjord",
     "CP": "https://www.cineprox.com/detalle-pelicula/2401-fjord"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2401.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/bf6e0111-4536-4dd5-815c-f66c3f62941b/media/Poster?width=420"
   },
   {
    "clave": "narnia-el-sobrino-del-mago",
    "titulo": "Narnia: El Sobrino del Mago",
-   "original": "",
+   "original": "Narnia: The Magician's Nephew",
    "fecha": "2027-02-11",
    "fechas": {
+    "CC": "2027-02-11",
     "CP": "2027-02-11"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/narnia-the-magician-s-nephew",
     "CP": "https://www.cineprox.com/detalle-pelicula/2386-narnia-el-sobrino-del-mago"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2386.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/6b958259-33cd-43d8-8343-096c83452bba/media/Poster?width=420"
   },
   {
    "clave": "gohan",
@@ -468,25 +492,29 @@
    "original": "",
    "fecha": "2027-02-18",
    "fechas": {
+    "CC": "2027-02-18",
     "CP": "2027-02-18"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/gohan",
     "CP": "https://www.cineprox.com/detalle-pelicula/2373-gohan"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2373.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/e1c7b4a7-25e0-4a1d-85d9-68693a465aa5/media/Poster?width=420"
   },
   {
    "clave": "monstruo-gentil",
    "titulo": "Monstruo Gentil",
-   "original": "",
+   "original": "Gentle Monster",
    "fecha": "2027-02-18",
    "fechas": {
+    "CC": "2027-02-18",
     "CP": "2027-02-18"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/gentle-monster",
     "CP": "https://www.cineprox.com/detalle-pelicula/2411-monstruo-gentil"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2411.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/39881f2a-6d86-4147-b830-fbddaddce67a/media/Poster?width=420"
   },
   {
    "clave": "buffalo-kids",
@@ -494,12 +522,14 @@
    "original": "",
    "fecha": "2027-02-25",
    "fechas": {
+    "CC": "2027-02-25",
     "CP": "2027-02-25"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/buffalo-kids",
     "CP": "https://www.cineprox.com/detalle-pelicula/2319-buffalo-kids"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2319.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/40494094-73c9-4377-b639-9353d13d464e/media/Poster?width=420"
   },
   {
    "clave": "cocomelon",
@@ -517,28 +547,32 @@
   {
    "clave": "k-pop-el-sueno-comienza",
    "titulo": "K-Pop: El Sueño Comienza",
-   "original": "",
+   "original": "K-Pop: The Debut",
    "fecha": "2027-02-25",
    "fechas": {
+    "CC": "2027-02-25",
     "CP": "2027-02-25"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/k-pop-the-debut",
     "CP": "https://www.cineprox.com/detalle-pelicula/2394-k-pop-el-sueno-comienza"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2394.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/ac35f955-5999-474c-a9f0-e691d6d2197f/media/Poster?width=420"
   },
   {
    "clave": "el-caso-de-thomas-crown",
    "titulo": "El Caso de Thomas Crown",
-   "original": "",
+   "original": "The Thomas Crown Affair",
    "fecha": "2027-03-04",
    "fechas": {
+    "CC": "2027-03-04",
     "CP": "2027-03-04"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/the-thomas-crown-affair",
     "CP": "https://www.cineprox.com/detalle-pelicula/2402-el-caso-de-thomas-crown"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2402.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/4e37270e-0ebf-4193-9e21-47a8034ab6da/media/Poster?width=420"
   },
   {
    "clave": "gatto",
@@ -546,25 +580,29 @@
    "original": "",
    "fecha": "2027-03-04",
    "fechas": {
+    "CC": "2027-03-04",
     "CP": "2027-03-04"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/gatto",
     "CP": "https://www.cineprox.com/detalle-pelicula/2426-gatto"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2426.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/03553f9a-bc8a-4b1a-9090-6c52f39572b1/media/Poster?width=420"
   },
   {
-   "clave": "el-exorcista-martires",
-   "titulo": "El Exorcista: Mártires",
-   "original": "",
+   "clave": "el-exorcista-matires",
+   "titulo": "El Exorcista Mátires",
+   "original": "The Exorcist: Martyrs",
    "fecha": "2027-03-11",
    "fechas": {
+    "CC": "2027-03-11",
     "CP": "2027-03-11"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/the-exorcist-martyrs",
     "CP": "https://www.cineprox.com/detalle-pelicula/2345-el-exorcista-martires"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2345.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/b2ac7c78-d789-4ce5-8be9-5c9527e2ff34/media/Poster?width=420"
   },
   {
    "clave": "el-ruisenor",
@@ -581,16 +619,31 @@
   },
   {
    "clave": "sonic-4",
-   "titulo": "Sonic 4 la Película",
-   "original": "",
+   "titulo": "Sonic 4 La Película",
+   "original": "Sonic the Hedgehog 4",
    "fecha": "2027-03-18",
    "fechas": {
+    "CC": "2027-03-18",
     "CP": "2027-03-18"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/sonic-the-hedgehog-4",
     "CP": "https://www.cineprox.com/detalle-pelicula/2407-sonic-4-la-pelicula"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2407.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/304cd7dd-f30a-4b3c-989e-6e2c2d618607/media/Poster?width=420"
+  },
+  {
+   "clave": "cocomelon",
+   "titulo": "CoComelon: La Película",
+   "original": "CoComelon: The Movie",
+   "fecha": "2027-03-25",
+   "fechas": {
+    "CC": "2027-03-25"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/cocomelon-the-movie"
+   },
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/ae97fd1b-b4fe-4a3c-a552-aad2760efde8/media/Poster?width=420"
   },
   {
    "clave": "godzilla-y-kong-supernova",
@@ -621,15 +674,17 @@
   {
    "clave": "conectados",
    "titulo": "Conectados",
-   "original": "",
+   "original": "Not Alone",
    "fecha": "2027-04-15",
    "fechas": {
+    "CC": "2027-04-15",
     "CP": "2027-04-15"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/not-alone",
     "CP": "https://www.cineprox.com/detalle-pelicula/2418-conectados"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2418.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/9d91badf-5e74-48ae-ad1a-8d3d2b812186/media/Poster?width=420"
   },
   {
    "clave": "the-legend-of-zelda",
@@ -659,16 +714,18 @@
   },
   {
    "clave": "como-entrenar-a-tu-dragon-2",
-   "titulo": "Cómo Entrenar a tu Dragón 2",
-   "original": "",
+   "titulo": "Cómo entrenar a tu dragón 2",
+   "original": "How to Train Your Dragon 2",
    "fecha": "2027-05-20",
    "fechas": {
+    "CC": "2027-05-20",
     "CP": "2027-05-20"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/how-to-train-your-dragon-2",
     "CP": "https://www.cineprox.com/detalle-pelicula/2413-como-entrenar-a-tu-dragon-2"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2413.jpg"
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/f003a267-0ed3-40ff-83c6-b7f5ff023099/media/Poster?width=420"
   },
   {
    "clave": "spider-man-mas-alla-del-spiderverso",
@@ -1166,6 +1223,190 @@
    "fecha": "2027-01-28",
    "img": "https://film-cdn.moviexchange.com/api/cdn/release/d621b6d5-b86d-470f-878a-6337cb6acbcd/media/Poster?width=420",
    "url": "https://www.cinecolombia.com/peliculas/grin"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Hershey",
+   "original": "Hershey",
+   "fecha": "2027-01-28",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/b8b07849-37a2-4a0b-935f-c7f13c0d02fc/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/hershey"
+  },
+  {
+   "cine": "CC",
+   "titulo": "La Era de Hielo: Mundo de Lava",
+   "original": "Ice Age: Boiling Point",
+   "fecha": "2027-01-28",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/9981a391-25e1-4ae6-b313-bef0a8aac324/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/ice-age-boiling-point"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Kraken Terror en lo Profundo",
+   "original": "Kraken",
+   "fecha": "2027-01-28",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/acae6a52-94ae-4c00-82fd-a8522007ce31/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/kraken"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Tigre de Papel",
+   "original": "Paper Tiger",
+   "fecha": "2027-01-28",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/ff38ad15-fac2-4bd0-a541-f5b3b4111cce/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/paper-tiger"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Rally",
+   "original": "Rally: From Paris to the Pyramids",
+   "fecha": "2027-01-28",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/7d50974d-c5f1-4de4-8525-507767c38173/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/rally-from-paris-to-the-pyramids"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Rose",
+   "original": "Rose",
+   "fecha": "2027-01-28",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/8e05c56b-d4f9-4953-b21e-cf2515f2dc05/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/rose"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Elsinore",
+   "original": "Elsinore",
+   "fecha": "2027-02-04",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/6675e3fa-ed90-4217-89e3-3b4bf99460dc/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/elsinore"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Sanguine",
+   "original": "Sanguine",
+   "fecha": "2027-02-04",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/7d1d3e5e-f1e2-4427-8629-e0fd92f53c9f/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/sanguine"
+  },
+  {
+   "cine": "CC",
+   "titulo": "El Sentido de la Vida",
+   "original": "Soudain",
+   "fecha": "2027-02-04",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/94934fcd-8291-4242-b812-4fa7ec26672d/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/soudain"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Fjord",
+   "original": "Fjord",
+   "fecha": "2027-02-11",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/bf6e0111-4536-4dd5-815c-f66c3f62941b/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/fjord"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Narnia: El Sobrino del Mago",
+   "original": "Narnia: The Magician's Nephew",
+   "fecha": "2027-02-11",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/6b958259-33cd-43d8-8343-096c83452bba/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/narnia-the-magician-s-nephew"
+  },
+  {
+   "cine": "CC",
+   "titulo": "El Nacimiento de Cristo",
+   "original": "ZERO A.D.: The Birth of Christ",
+   "fecha": "2027-02-11",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/2049a4d4-a26d-4130-a3d6-18141ea93662/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/zero-a-d-the-birth-of-christ"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Monstruo Gentil",
+   "original": "Gentle Monster",
+   "fecha": "2027-02-18",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/39881f2a-6d86-4147-b830-fbddaddce67a/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/gentle-monster"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Gohan",
+   "original": "Gohan",
+   "fecha": "2027-02-18",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/e1c7b4a7-25e0-4a1d-85d9-68693a465aa5/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/gohan"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Buffalo Kids",
+   "original": "Buffalo Kids",
+   "fecha": "2027-02-25",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/40494094-73c9-4377-b639-9353d13d464e/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/buffalo-kids"
+  },
+  {
+   "cine": "CC",
+   "titulo": "K-Pop: El Sueño Comienza",
+   "original": "K-Pop: The Debut",
+   "fecha": "2027-02-25",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/ac35f955-5999-474c-a9f0-e691d6d2197f/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/k-pop-the-debut"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Gatto",
+   "original": "Gatto",
+   "fecha": "2027-03-04",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/03553f9a-bc8a-4b1a-9090-6c52f39572b1/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/gatto"
+  },
+  {
+   "cine": "CC",
+   "titulo": "El Caso de Thomas Crown",
+   "original": "The Thomas Crown Affair",
+   "fecha": "2027-03-04",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/4e37270e-0ebf-4193-9e21-47a8034ab6da/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/the-thomas-crown-affair"
+  },
+  {
+   "cine": "CC",
+   "titulo": "El Exorcista Mátires",
+   "original": "The Exorcist: Martyrs",
+   "fecha": "2027-03-11",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/b2ac7c78-d789-4ce5-8be9-5c9527e2ff34/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/the-exorcist-martyrs"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Sonic 4 La Película",
+   "original": "Sonic the Hedgehog 4",
+   "fecha": "2027-03-18",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/304cd7dd-f30a-4b3c-989e-6e2c2d618607/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/sonic-the-hedgehog-4"
+  },
+  {
+   "cine": "CC",
+   "titulo": "CoComelon: La Película",
+   "original": "CoComelon: The Movie",
+   "fecha": "2027-03-25",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/ae97fd1b-b4fe-4a3c-a552-aad2760efde8/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/cocomelon-the-movie"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Conectados",
+   "original": "Not Alone",
+   "fecha": "2027-04-15",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/9d91badf-5e74-48ae-ad1a-8d3d2b812186/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/not-alone"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Cómo entrenar a tu dragón 2",
+   "original": "How to Train Your Dragon 2",
+   "fecha": "2027-05-20",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/f003a267-0ed3-40ff-83c6-b7f5ff023099/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/how-to-train-your-dragon-2"
   }
  ]
 }
