@@ -9,12 +9,19 @@ const dd = x => String(x).padStart(2, '0');
 
 export async function cineprox(pagina, url = 'https://www.cineprox.com/') {
   await pagina.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await pagina.waitForSelector('.element-item.pronto .card-text span', { timeout: 60000 });
-  await new Promise(r => setTimeout(r, 2500));
-  const l = await pagina.$$eval('.element-item.pronto', n => n.map(e => {
-    const s = [...e.querySelectorAll('.card-text span')].map(x => x.textContent.trim());
-    return { id: (e.dataset.testid || '').replace(/\D/g, ''), titulo: s[0], f: s.find(x => /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(x)), img: (e.querySelector('img') || {}).src || '' };
+  // La lista carga después que la página, a veces solo al bajar.
+  for (let i = 0; i < 25; i++) {
+    await new Promise(r => setTimeout(r, 2000));
+    const n = await pagina.evaluate(() => { scrollBy(0, 900); return [...document.querySelectorAll('span,p')].filter(e => !e.children.length && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(e.textContent.trim())).length; });
+    if (n && i > 2) break;
+  }
+  // Cada estreno: una fecha dd/mm/aaaa junto a su título y su afiche.
+  const l = await pagina.evaluate(() => [...document.querySelectorAll('span,p')].filter(e => !e.children.length && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(e.textContent.trim())).map(e => {
+    let caja = e; for (let i = 0; i < 7 && caja.parentElement && !caja.querySelector('img'); i++) caja = caja.parentElement;
+    const img = caja.querySelector('img'), src = img ? img.src : '', previo = e.previousElementSibling;
+    return { id: (src.match(/\/(\d+)\.\w+(\?|$)/) || [])[1] || '', titulo: ((previo && previo.textContent) || (img && img.alt) || '').trim(), f: e.textContent.trim(), img: src };
   }));
+  if (!l.length) throw new Error('la página no mostró ningún estreno');
   return l.filter(x => x.titulo && x.f).map(x => {
     const [d, m, a] = x.f.split('/'), slug = x.titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     return { cine: 'CP', titulo: x.titulo, fecha: `${a}-${dd(m)}-${dd(d)}`, img: x.img.split('?')[0], url: x.id ? `https://www.cineprox.com/detalle-pelicula/${x.id}-${slug}` : 'https://www.cineprox.com/' };
@@ -60,7 +67,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     p.on('response', r => { if (r.status() >= 400) fallos.push(`${r.status()} ${r.url().split('?')[0].slice(0, 90)}`); });
     try { await p.setViewport({ width: 1600, height: 1000 }); frescas[k] = await f(p); console.log(k, frescas[k].length, 'estrenos'); } catch (e) { 
       console.error(`::warning::${k} no se pudo leer: ${e.message}`);
-      console.error('Texto de la página:', (await p.evaluate(() => document.body?.innerText || '').catch(() => '')).replace(/\s+/g, ' ').slice(0, 300)); // pista para arreglarlo
+      console.error('Texto de la página:', (await p.evaluate(() => document.body?.innerText || '').catch(() => '')).replace(/\s+/g, ' ').slice(-900)); // pista para arreglarlo
+      console.error('Imágenes:', await p.$$eval('img', n => n.length + ' ' + [...new Set(n.map(i => new URL(i.src, location).host))].join(',')).catch(() => ''));
       console.error('Peticiones fallidas:', [...new Set(fallos)].slice(0, 12).join(' | ') || 'ninguna');
     }
     await p.close();

@@ -124,7 +124,7 @@ export const normal = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g
 const palabra = t => normal(t).split(' ').find(w => w.length > 4 && !['entre', 'sobre', 'desde', 'hasta'].includes(w)) || '';
 
 function misma(a, b) {
-  if (Math.abs(diasEntre(a.fecha, b.fecha)) > 21) return false;
+  if (Math.abs(diasEntre(a.fecha, b.fecha)) > 35) return false;
   for (const x of [a.titulo, a.original]) for (const y of [b.titulo, b.original]) {
     const n = normal(x), m = normal(y);
     if (!n || !m) continue;
@@ -154,8 +154,8 @@ export function fusionarPelis(items, hoy) {
     if (ya) {
       ya.fechas[it.cine] = it.fecha; ya.urls[it.cine] = it.url || '';
       if (it.fecha < ya.fecha) ya.fecha = it.fecha;
-      if (!ya.img) ya.img = it.img || '';
-    } else lista.push({ clave: normal(it.titulo).replace(/ /g, '-').slice(0, 80), titulo: bonito(it.titulo.trim()), original: it.original && normal(it.original) !== normal(it.titulo) ? it.original : '', fecha: it.fecha, fechas: { [it.cine]: it.fecha }, urls: { [it.cine]: it.url || '' }, img: it.img || '' });
+      if (it.cine === 'CP' && it.img) ya.img = it.img; // los afiches de Cine Colombia solo se ven en su propia página
+    } else lista.push({ clave: normal(it.titulo).replace(/ /g, '-').slice(0, 80), titulo: bonito(it.titulo.trim()), original: it.original && normal(it.original) !== normal(it.titulo) ? it.original : '', fecha: it.fecha, fechas: { [it.cine]: it.fecha }, urls: { [it.cine]: it.url || '' }, img: it.cine === 'CP' ? it.img || '' : '' });
   }
   return lista.sort((a, b) => (a.fecha + a.titulo) < (b.fecha + b.titulo) ? -1 : 1);
 }
