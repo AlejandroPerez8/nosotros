@@ -272,7 +272,7 @@ function cine() {
   return [cabeza('Pronto en cine'),
     el('div', { clase: 'filtros' }, el('div', { clase: 'chips' }, chip('todas', 'Todas'), chip('quiero', 'Queremos verla'), chip('CP', 'Cineprox'), chip('CC', 'Cine Colombia')),
       el('input', { id: 'busca', type: 'search', placeholder: 'Buscar película', 'aria-label': 'Buscar película', valor: S.busca, oninput: e => { S.busca = e.target.value; pintar(); } })),
-    ver.length ? el('section', { clase: 'pelis' }, ver.map(p => poster(p))) : el('p', { clase: 'vacio ancho' }, S.filtro === 'quiero' ? 'Toca el corazón de una película para guardarla aquí.' : futuras.length ? 'Ninguna coincide.' : 'Todavía no hay cartelera.'),
+    ver.length ? el('section', { clase: 'pelis' }, ver.map(p => poster(p))) : el('p', { clase: 'vacio ancho' }, S.filtro === 'quiero' ? 'Toca el corazón de una película para guardarla aquí.' : futuras.length ? 'Ninguna coincide.' : S.pelisFecha ? 'No hay estrenos próximos en la lista.' : 'Cargando la cartelera…'),
     S.pelisFecha && el('p', { clase: 'fuente' }, `Datos de cineprox.com y cinecolombia.com, revisados ${hace(Date.parse(S.pelisFecha))}. Las fechas pueden cambiar.`)];
 }
 function dlgPeli(p) {

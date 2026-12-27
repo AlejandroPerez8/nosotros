@@ -55,8 +55,14 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { hoy } = enColombia(), ruta = new URL('../datos/peliculas.json', import.meta.url), frescas = {};
   const nav = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   for (const [k, f] of [['CP', cineprox], ['CC', cinecolombia]]) {
-    const p = await nav.newPage();
-    try { await p.setViewport({ width: 1600, height: 1000 }); frescas[k] = await f(p); console.log(k, frescas[k].length, 'estrenos'); } catch (e) { console.error(`::warning::${k} no se pudo leer: ${e.message}`); }
+    const p = await nav.newPage(), fallos = [];
+    p.on('requestfailed', r => fallos.push(`${r.failure()?.errorText} ${new URL(r.url()).host}`));
+    p.on('response', r => { if (r.status() >= 400) fallos.push(`${r.status()} ${r.url().split('?')[0].slice(0, 90)}`); });
+    try { await p.setViewport({ width: 1600, height: 1000 }); frescas[k] = await f(p); console.log(k, frescas[k].length, 'estrenos'); } catch (e) { 
+      console.error(`::warning::${k} no se pudo leer: ${e.message}`);
+      console.error('Texto de la página:', (await p.evaluate(() => document.body?.innerText || '').catch(() => '')).replace(/\s+/g, ' ').slice(0, 300)); // pista para arreglarlo
+      console.error('Peticiones fallidas:', [...new Set(fallos)].slice(0, 12).join(' | ') || 'ninguna');
+    }
     await p.close();
   }
   await nav.close();
