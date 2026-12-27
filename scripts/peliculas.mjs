@@ -68,6 +68,11 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     try { await p.setViewport({ width: 1600, height: 1000 }); frescas[k] = await f(p); console.log(k, frescas[k].length, 'estrenos'); } catch (e) { 
       console.error(`::warning::${k} no se pudo leer: ${e.message}`);
       console.error('Texto de la página:', (await p.evaluate(() => document.body?.innerText || '').catch(() => '')).replace(/\s+/g, ' ').slice(-900)); // pista para arreglarlo
+      console.error('Muestra:', await p.evaluate(() => {
+        const e = [...document.querySelectorAll('*')].filter(x => !x.children.length && /^pronto$/i.test(x.textContent.trim()));
+        const i = [...document.querySelectorAll('img[src*="pantallas"]')].pop();
+        return e.length + ' «Pronto». ' + [e.at(-1)?.parentElement?.outerHTML, i?.parentElement?.parentElement?.outerHTML].join(' ### ').replace(/\s+/g, ' ').slice(0, 1500);
+      }).catch(x => x.message));
       console.error('Imágenes:', await p.$$eval('img', n => n.length + ' ' + [...new Set(n.map(i => new URL(i.src, location).host))].join(',')).catch(() => ''));
       console.error('Peticiones fallidas:', [...new Set(fallos)].slice(0, 12).join(' | ') || 'ninguna');
     }
