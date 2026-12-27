@@ -9,18 +9,19 @@ const dd = x => String(x).padStart(2, '0');
 
 export async function cineprox(pagina, url = 'https://www.cineprox.com/') {
   await pagina.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  // La lista carga después que la página, a veces solo al bajar.
-  for (let i = 0; i < 25; i++) {
+  // Tarjeta: <div class="movie-card"><div class="card-header pronto">…<img src=".../2425.jpg"><p class="card-text">TÍTULO<br>01/07/2027</p>
+  const leer = () => [...document.querySelectorAll('.movie-card')].filter(c => c.querySelector('.card-header.pronto')).map(c => {
+    const t = c.querySelector('.card-text'), img = c.querySelector('img'), src = img ? img.src : '';
+    const lineas = t ? (function hojas(n) { return n.nodeType === 3 ? [n.textContent.trim()] : [...n.childNodes].flatMap(hojas); })(t).filter(Boolean) : [];
+    return { id: (src.match(/\/(\d+)\.\w+(\?|$)/) || [])[1] || '', titulo: lineas[0] || '', f: lineas.find(x => /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(x)), img: src };
+  }).filter(x => x.titulo && x.f);
+  let l = [];
+  for (let i = 0; i < 25; i++) { // la lista carga después que la página
     await new Promise(r => setTimeout(r, 2000));
-    const n = await pagina.evaluate(() => { scrollBy(0, 900); return [...document.querySelectorAll('span,p')].filter(e => !e.children.length && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(e.textContent.trim())).length; });
-    if (n && i > 2) break;
+    const n = await pagina.evaluate(leer);
+    if (n.length && n.length === l.length) break;
+    l = n;
   }
-  // Cada estreno: una fecha dd/mm/aaaa junto a su título y su afiche.
-  const l = await pagina.evaluate(() => [...document.querySelectorAll('span,p')].filter(e => !e.children.length && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(e.textContent.trim())).map(e => {
-    let caja = e; for (let i = 0; i < 7 && caja.parentElement && !caja.querySelector('img'); i++) caja = caja.parentElement;
-    const img = caja.querySelector('img'), src = img ? img.src : '', previo = e.previousElementSibling;
-    return { id: (src.match(/\/(\d+)\.\w+(\?|$)/) || [])[1] || '', titulo: ((previo && previo.textContent) || (img && img.alt) || '').trim(), f: e.textContent.trim(), img: src };
-  }));
   if (!l.length) throw new Error('la página no mostró ningún estreno');
   return l.filter(x => x.titulo && x.f).map(x => {
     const [d, m, a] = x.f.split('/'), slug = x.titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
