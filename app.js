@@ -47,7 +47,7 @@ const hace = t => {
   return m < 2 ? 'ahora' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} ${Math.round(m / 1440) === 1 ? 'día' : 'días'}`;
 };
 let relojAviso;
-const decir = t => { const a = $('#aviso'); a.textContent = t; a.classList.add('ve'); clearTimeout(relojAviso); relojAviso = setTimeout(() => a.classList.remove('ve'), 3600); };
+const decir = t => { const a = $('#aviso'); ($('dialog[open]') || document.body).append(a); a.textContent = t; a.classList.add('ve'); clearTimeout(relojAviso); relojAviso = setTimeout(() => a.classList.remove('ve'), 3600); };
 const intentar = async (f, bien) => {
   try { const r = await f(); if (bien) decir(bien); return r ?? true; } catch (e) {
     console.error(e);
@@ -228,7 +228,19 @@ function ubicar(manual) {
     ubicando = false; try { localStorage.setItem('ubicar', 'si'); } catch { /* privado */ }
     await intentar(() => D.guardar('ubicaciones', S.yo.uid, { lat: +p.coords.latitude.toFixed(5), lng: +p.coords.longitude.toFixed(5), precision: Math.round(p.coords.accuracy), cuando: Date.now() }), manual && 'Ubicación actualizada');
     pedirPintar();
-  }, e => { ubicando = false; pedirPintar(); if (manual) decir(e.code === 1 ? 'El permiso de ubicación está apagado para esta app.' : 'No se pudo obtener la ubicación. Intenta de nuevo.'); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+  }, e => { ubicando = false; pedirPintar(); if (manual && e.code === 1 && esIphone) dlgUbicacion(); else if (manual) decir(e.code === 1 ? 'El permiso de ubicación está apagado. Actívalo en el candado o en los ajustes del navegador.' : 'No se pudo obtener la ubicación. Intenta de nuevo.'); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+}
+// En el iPhone la app web puede quedar sin permiso y sin pregunta; Scriptable tiene el suyo.
+function dlgUbicacion() {
+  const ya = S.ubicaciones.some(u => u.id === S.yo.uid), abrir = el('a', { clase: 'btn' + (ya ? ' fuerte' : ''), href: ya ? 'scriptable:///run?scriptName=Nosotros' : 'scriptable:///' }, ico('pin', 18), ya ? 'Actualizar en Scriptable' : 'Abrir Scriptable');
+  const seguro = el('details', { clase: 'mas-pasos' }, el('summary', {}, 'Dar el permiso a la app web'), el('ol', {},
+    el('li', {}, 'Ajustes del iPhone, Tiempo en pantalla, Restricciones, Localización: elige «Permitir cambios».'),
+    el('li', {}, 'Ajustes, Privacidad y seguridad, Localización, Sitios web de Safari: elige «Al usar la app».'),
+    el('li', {}, 'Cierra la app por completo, ábrela y vuelve a intentar.')));
+  if (ya) return dialogo('Actualizar tu ubicación', el('p', {}, 'El iPhone no le da la ubicación a la app web. Actualízala desde Scriptable, que tiene su propio permiso.'), el('div', { clase: 'botones izq' }, abrir), seguro);
+  return dialogo('Comparte tu ubicación con Scriptable', el('p', {}, 'El iPhone no le dio la ubicación a la app web. Scriptable, la app del widget, pide su propio permiso.'),
+    el('ol', {}, el('li', {}, 'Instala ', el('a', { href: 'https://apps.apple.com/app/scriptable/id1405459188', target: '_blank', rel: 'noopener' }, 'Scriptable'), ' si no la tienes.'), el('li', {}, 'Toca «Copiar código».'), el('li', {}, 'En Scriptable abre «Nosotros», borra todo y pega el código nuevo. Si no existe, toca + y ponle ese nombre.'), el('li', {}, 'Toca el botón de ejecutar, elige «Compartir» y luego «Permitir al usar la app».')),
+    el('div', { clase: 'botones izq' }, el('button', { clase: 'btn fuerte', onclick: copiarWidget }, ico('copiar', 18), 'Copiar código'), abrir), seguro);
 }
 async function dejarDeUbicar() { try { localStorage.removeItem('ubicar'); } catch { /* privado */ } await intentar(() => D.borrar('ubicaciones', S.yo.uid), 'Ya no compartes tu ubicación'); }
 function distancia() {
@@ -425,7 +437,7 @@ function dlgEvento(ev, base = {}, planId) {
 // ---------- Diálogos ----------
 function dialogo(titulo, ...cuerpo) {
   const d = el('dialog', { 'aria-label': titulo }, el('div', { clase: 'cab-d' }, el('h2', {}, titulo), botonIcono('x', 'Cerrar', () => d.close(), 'claro')), ...cuerpo);
-  d.addEventListener('close', () => d.remove());
+  d.addEventListener('close', () => { const a = d.querySelector('#aviso'); if (a) document.body.append(a); d.remove(); });
   d.addEventListener('click', e => { if (e.target === d && !d.querySelector('form')) d.close(); });
   document.body.append(d); d.showModal(); return d;
 }
@@ -470,7 +482,13 @@ async function activarAvisos() {
   pintar();
 }
 async function copiarWidget() {
-  try { const t = await (await fetch('./descargas/widget-iphone.js', { cache: 'no-store' })).text(); await copiar(t.replace('__DIRECCION__', new URL('./', location.href).href.split(/[?#]/)[0]), 'Copiado. Pégalo en Scriptable.'); } catch { decir('No se pudo copiar.'); }
+  const codigo = fetch('./descargas/widget-iphone.js', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => t.replace('__DIRECCION__', new URL('./', location.href).href.split(/[?#]/)[0]));
+  try {
+    // Safari solo deja copiar durante el toque: se le entrega la promesa, no el texto ya descargado.
+    if (window.ClipboardItem && navigator.clipboard?.write) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': codigo.then(t => new Blob([t], { type: 'text/plain' })) })]);
+    else await navigator.clipboard.writeText(await codigo);
+    decir('Copiado. Pégalo en Scriptable.');
+  } catch (e) { console.warn(e); decir('No se pudo copiar. Toca el botón otra vez.'); }
 }
 async function importar(archivo) {
   try {
@@ -491,7 +509,7 @@ function ajustes() {
   return [volver('Ajustes'),
     !instalada && bloque('Instalar en este celular', el('p', {}, esIphone ? 'En Safari toca Compartir y luego «Agregar a inicio». Ábrela desde ese ícono para recibir recordatorios.' : 'En el menú de Chrome toca «Agregar a la pantalla principal» o «Instalar app».')),
     bloque('Recordatorios', el('p', {}, permiso === 'granted' ? 'Este celular tiene el permiso de notificaciones. Si no llegan, vuelve a activarlos.' : 'Actívenlos en cada celular. Llegan a partir de las 8 de la mañana.'), el('button', { clase: 'btn' + (permiso === 'granted' ? '' : ' fuerte'), onclick: activarAvisos }, ico('campana', 18), permiso === 'granted' ? 'Activar de nuevo' : 'Activar en este celular')),
-    bloque('Ubicación', el('p', {}, 'Solo se guarda tu última ubicación, y solo la ve tu pareja. Se actualiza al abrir la app y, si lo permites, desde el widget.'), comparte ? el('button', { clase: 'btn', onclick: dejarDeUbicar }, 'Dejar de compartir') : el('button', { clase: 'btn', onclick: () => ubicar(true) }, ico('pin', 18), 'Compartir mi ubicación')),
+    bloque('Ubicación', el('p', {}, 'Solo se guarda tu última ubicación, y solo la ve tu pareja. Se actualiza al abrir la app y, si lo permites, desde el widget.'), comparte ? el('button', { clase: 'btn', onclick: dejarDeUbicar }, 'Dejar de compartir') : el('button', { clase: 'btn', onclick: () => ubicar(true) }, ico('pin', 18), 'Compartir mi ubicación'), esIphone && el('button', { clase: 'btn liso', onclick: dlgUbicacion }, '¿El iPhone no te deja?')),
     bloque('Widget para iPhone', el('ol', {}, el('li', {}, 'Instala Scriptable desde la App Store (es gratis).'), el('li', {}, 'Copia el código con este botón.'), el('li', {}, 'En Scriptable toca +, pega el código, ponle nombre «Nosotros» y ejecútalo una vez para iniciar sesión.'), el('li', {}, 'En la pantalla de inicio agrega un widget de Scriptable, mantenlo presionado, elige «Editar widget» y en Script escoge «Nosotros».')), el('button', { clase: 'btn', onclick: copiarWidget }, ico('copiar', 18), 'Copiar código')),
     bloque('Widget para Android', el('ol', {}, el('li', {}, 'Descarga e instala la app del widget. Android pedirá permiso para instalar desde el navegador.'), el('li', {}, 'Ábrela e inicia sesión con tu misma cuenta. La dirección ya viene escrita.'), el('li', {}, 'Agrega el widget «Nosotros» a la pantalla principal.')), el('div', { clase: 'botones izq' }, el('a', { clase: 'btn', href: './descargas/nosotros-widget.apk', download: true }, ico('descargar', 18), 'Descargar'), el('button', { clase: 'btn', onclick: () => copiar(new URL('./', location.href).href.split(/[?#]/)[0], 'Dirección copiada') }, ico('copiar', 18), 'Copiar dirección'))),
     bloque('Datos', el('p', {}, 'Carga el archivo de datos iniciales una vez, o guarda una copia de eventos, planes y membresías.'), entrada, el('div', { clase: 'botones izq' }, el('button', { clase: 'btn', onclick: () => entrada.click() }, ico('subir', 18), 'Cargar archivo'), el('button', { clase: 'btn', onclick: pegar }, ico('copiar', 18), 'Pegar datos'), el('button', { clase: 'btn', onclick: exportar }, ico('descargar', 18), 'Guardar copia'))),

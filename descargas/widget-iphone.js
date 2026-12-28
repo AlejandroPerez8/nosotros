@@ -52,7 +52,8 @@ async function datos() {
     const d = JSON.parse(res.fields.json.stringValue);
     d.lugares = (ubi.documents || []).map(x => ({ uid: x.name.split('/').pop(), lat: num(x.fields.lat), lng: num(x.fields.lng), cuando: num(x.fields.cuando) }));
     const yo = d.lugares.find(x => x.uid === uid);
-    if (yo && Date.now() - yo.cuando > 10 * 6e4) await ubicarme(base, cab, uid, yo); // solo si ya la compartes en la app
+    if (yo && Date.now() - yo.cuando > (config.runsInWidget ? 10 : 1) * 6e4) await ubicarme(base, cab, uid, yo); // solo si ya la compartes
+    else if (!yo && !config.runsInWidget) await compartir(base, cab, uid, d);
     d.foto = await foto(base, cab, d.fotos || []); await monograma();
     d.cuando = Date.now(); fm.writeString(ruta, JSON.stringify(d));
     return d;
@@ -63,13 +64,24 @@ async function datos() {
     throw e;
   }
 }
-async function ubicarme(base, cab, uid, yo) {
+// El iPhone puede negarle la ubicación a la app web sin preguntar. Scriptable pide su propio permiso, así que desde aquí también se puede empezar a compartir.
+async function compartir(base, cab, uid, d) {
+  const a = new Alert(); a.title = 'Compartir tu ubicación'; a.message = 'Tu pareja verá a qué distancia están. Solo se guarda la última ubicación y puedes dejar de compartirla en Ajustes de la app.';
+  a.addAction('Compartir'); a.addCancelAction('Ahora no');
+  if (await a.presentAlert() === -1) return;
+  const yo = { uid }, e = await ubicarme(base, cab, uid, yo, true);
+  if (!e) { d.lugares.push(yo); return; }
+  const m = new Alert(); m.title = 'No se pudo compartir';
+  m.message = e.codigo ? 'La ubicación no se guardó. Revisa la conexión y ejecuta «Nosotros» otra vez.' : 'Abre Ajustes del iPhone > Privacidad y seguridad > Localización > Scriptable y elige «Al usar la app o los widgets». Luego ejecuta «Nosotros» otra vez.';
+  m.addAction('Entendido'); await m.presentAlert();
+}
+async function ubicarme(base, cab, uid, yo, nueva) {
   try {
     Location.setAccuracyToHundredMeters();
     const l = await Location.current(), cuando = Date.now();
-    await pedir(`${base}ubicaciones/${uid}?currentDocument.exists=true&updateMask.fieldPaths=lat&updateMask.fieldPaths=lng&updateMask.fieldPaths=precision&updateMask.fieldPaths=cuando`, { metodo: 'PATCH', cabeceras: { ...cab, 'Content-Type': 'application/json' }, cuerpo: JSON.stringify({ fields: { lat: { doubleValue: l.latitude }, lng: { doubleValue: l.longitude }, precision: { integerValue: String(Math.round(l.horizontalAccuracy || 100)) }, cuando: { integerValue: String(cuando) } } }) });
-    yo.lat = l.latitude; yo.lng = l.longitude; yo.cuando = cuando;
-  } catch (e) { console.warn('Sin ubicación: ' + e); }
+    await pedir(`${base}ubicaciones/${uid}?${nueva ? '' : 'currentDocument.exists=true&'}updateMask.fieldPaths=lat&updateMask.fieldPaths=lng&updateMask.fieldPaths=precision&updateMask.fieldPaths=cuando`, { metodo: 'PATCH', cabeceras: { ...cab, 'Content-Type': 'application/json' }, cuerpo: JSON.stringify({ fields: { lat: { doubleValue: l.latitude }, lng: { doubleValue: l.longitude }, precision: { integerValue: String(Math.round(l.horizontalAccuracy || 100)) }, cuando: { integerValue: String(cuando) } } }) });
+    yo.lat = l.latitude; yo.lng = l.longitude; yo.cuando = cuando; return null;
+  } catch (e) { console.warn('Sin ubicación: ' + e); return e; }
 }
 async function foto(base, cab, ids) {
   if (!ids.length) return '';
@@ -188,7 +200,7 @@ async function armar(d, familia) {
   for (const x of d.eventos.filter(x => x !== e && x.f >= hoy()).slice(0, 2)) { const f = w.addStack(); texto(f, x.t, 13, tinta, false); f.addSpacer(8); const n = faltan(x.f); texto(f, n === 0 ? 'hoy' : n === 1 ? 'mañana' : `en ${n} días`, 13, tinta); w.addSpacer(3); }
   w.addSpacer(10); await peliculas(w, d, 52, 5); return w;
 }
-function mensaje(t) { const w = new ListWidget(); w.backgroundColor = MARFIL; w.url = config.runsInWidget ? 'scriptable:///run/' + encodeURIComponent(Script.name()) : DIRECCION; texto(w, t, 14, NEGRO, true, 5); return w; }
+function mensaje(t) { const w = new ListWidget(); w.backgroundColor = MARFIL; w.url = config.runsInWidget ? 'scriptable:///run?scriptName=' + encodeURIComponent(Script.name()) : DIRECCION; texto(w, t, 14, NEGRO, true, 5); return w; }
 
 let w;
 if (DIRECCION.startsWith('__')) w = mensaje('Copia este código desde Ajustes en la app Nosotros.');
