@@ -131,9 +131,10 @@ function pintarEntrada() {
   const boton = el('button', { clase: 'btn fuerte' }, 'Entrar');
   $('#app').replaceChildren(el('main', { clase: 'entrada' }, mono(), el('h1', {}, 'Nosotros'), el('p', {}, 'Un lugar para los dos.'),
     el('form', { onsubmit: async e => {
-      e.preventDefault(); boton.disabled = true; error.textContent = '';
+      e.preventDefault(); boton.disabled = true; error.textContent = ''; clave.removeAttribute('aria-invalid');
       try { await D.entrar(correo.value.trim(), clave.value); } catch (x) {
         error.textContent = /network/.test(x.code) ? 'No hay conexión.' : /too-many/.test(x.code) ? 'Demasiados intentos. Espera unos minutos.' : /invalid|wrong|not-found/.test(x.code) ? 'El correo o la contraseña no coinciden.' : `No se pudo entrar (${x.code || x.message}).`;
+        if (/invalid|wrong|not-found/.test(x.code)) { clave.setAttribute('aria-invalid', 'true'); clave.focus(); }
       }
       boton.disabled = false;
     } }, el('label', { for: 'correo' }, 'Correo'), correo, el('label', { for: 'clave' }, 'Contraseña'), clave, error, boton,
@@ -153,11 +154,15 @@ function pedirNombre() {
 function armazon() {
   const tab = v => el('a', { href: '#' + v, 'data-v': v, onclick: e => { e.preventDefault(); ir(v); } }, el('span', { clase: 'i' }), el('span', {}, VISTAS[v]));
   $('#app').replaceChildren(
-    D.demo ? el('p', { clase: 'demo' }, 'Demostración: aquí no se guarda nada.') : '',
+    D.demo ? el('aside', { clase: 'demo', 'aria-label': 'Aviso' }, 'Demostración: aquí no se guarda nada.') : '',
     el('main', { id: 'vista' }), el('nav', { 'aria-label': 'Secciones' }, ['inicio', 'calendario', 'cine', 'fotos', 'planes'].map(tab)));
   pintar();
 }
-function ir(v) { S.vista = v; history.replaceState(null, '', '#' + v); pintar(); scrollTo(0, 0); }
+function ir(v) {
+  S.vista = v; history.replaceState(null, '', '#' + v); pintar(); scrollTo(0, 0);
+  document.title = v === 'inicio' ? 'Nosotros' : `${VISTAS[v]} | Nosotros`;
+  const h = $('#vista h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } // quien usa lector de pantalla o teclado empieza en la sección nueva
+}
 function pintar() {
   const caja = $('#vista'); if (!caja) return;
   if (S.vista === 'cine' && document.activeElement?.id === 'busca') return pintarResultados(); // sin tocar la caja donde se escribe
@@ -195,7 +200,7 @@ function inicio() {
   const n = sig ? c.diasEntre(hoy(), sig.fecha) : 0;
   const heroe = el('section', { clase: 'heroe' + (foto ? ' confoto' : '') });
   if (foto) { const i = imagen(foto.mini, { clase: 'fondo', loading: 'eager' }); heroe.append(i); grande(foto.id).then(g => { if (g && i.isConnected) i.src = g; }); } 
-  heroe.append(el('div', { clase: 'arriba' }, foto ? mono() : el('span', {}, 'Nosotros'), el('div', { clase: 'acc' }, botonIcono('llave', 'Membresías', () => ir('membresias'), 'vidrio'), botonIcono('ajustes', 'Ajustes', () => ir('ajustes'), 'vidrio'))));
+  heroe.append(el('div', { clase: 'arriba' }, foto ? [mono(), el('h1', { clase: 'oculto' }, 'Nosotros')] : el('h1', {}, 'Nosotros'), el('div', { clase: 'acc' }, botonIcono('llave', 'Membresías', () => ir('membresias'), 'vidrio'), botonIcono('ajustes', 'Ajustes', () => ir('ajustes'), 'vidrio'))));
   if (!foto) heroe.append(mono());
   heroe.append(sig ? el('button', { clase: 'cuenta', onclick: () => { const e = S.eventos.find(x => x.id === sig.id); if (e) dlgEvento(e); } },
     n > 0 ? el('span', { clase: 'num' }, String(n)) : null,
@@ -279,7 +284,7 @@ const ficha = p => ({ titulo: p.titulo, original: p.original || '', anio: p.anio
 function poster(p, compacto) {
   const v = votosDe(p.clave), mio = v.includes(S.yo.uid), distintas = p.fechas.CP && p.fechas.CC && p.fechas.CP !== p.fechas.CC, dos = v.length > 1 ? 'Los dos. ' : '';
   return el('article', { clase: 'peli' },
-    el('button', { clase: 'afiche', 'aria-label': `Ver ${p.titulo}`, onclick: () => dlgPeli(p) }, el('span', { clase: 'sinfoto' }, p.titulo), imagen(p.img, { alt: '' }), proxima(p) && el('span', { clase: 'plazo' }, falta(p))),
+    el('button', { clase: 'afiche', 'aria-label': `Ver ${p.titulo}${proxima(p) ? ` ${falta(p)}` : ''}`, onclick: () => dlgPeli(p) }, el('span', { clase: 'sinfoto' }, p.titulo), ' ', imagen(p.img, { alt: '' }), proxima(p) && el('span', { clase: 'plazo' }, falta(p))),
     el('button', { clase: 'querer' + (mio ? ' si' : ''), 'aria-pressed': String(mio), 'aria-label': dos + (mio ? `Quitar ${p.titulo} de las que queremos ver` : `Queremos ver ${p.titulo}`), onclick: () => votar(p) }, ico(v.length ? 'corazonLleno' : 'corazon', 20), dos && el('span', {}, 'Los dos')),
     el('strong', {}, p.titulo), el('small', {}, proxima(p) ? corta(p.fecha) : p.anio || (p.fecha || '').slice(0, 4)),
     compacto ? null : proxima(p) ? el('small', { clase: 'cines' }, distintas ? `Cineprox ${corta(p.fechas.CP)}, Cine Colombia ${corta(p.fechas.CC)}` : Object.keys(p.fechas).map(k => CINES[k]).join(' y ')) : p.original && el('small', {}, p.original));

@@ -50,7 +50,7 @@ nav a .i{height:26px}nav a[aria-current]{color:var(--ink)}
 .heroe>.mono{width:min(330px,78%);align-self:flex-end;margin-right:-4px}
 .heroe.confoto::after{content:'';position:absolute;inset:0;background:linear-gradient(#0008,#0000 28%,#0000 38%,#0a0a08e6)}
 .heroe>div,.heroe>.cuenta{position:relative;z-index:1}
-.arriba{display:flex;justify-content:space-between;align-items:center;font:600 21px Bodoni,Georgia,serif}.arriba .mono{height:40px}
+.arriba{display:flex;justify-content:space-between;align-items:center;font:600 21px Bodoni,Georgia,serif}.arriba .mono{height:40px}.arriba h1{font:inherit}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}h1:focus{outline:none}h1:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.tick::after{content:'';position:absolute;inset:-8px}
 .cuenta{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:end;text-align:left}
 .num{font:400 clamp(104px,31vw,150px)/.8 Bodoni,Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.02em;font-variation-settings:'opsz' 34}.num.hoy{grid-column:1/-1;font-size:84px}
 .dias{font-size:19px;font-weight:500;line-height:1.1}
@@ -100,7 +100,7 @@ nav a .i{height:26px}nav a[aria-current]{color:var(--ink)}
 
 /* Planes y membresías */
 .plan{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 0}.plan strong,.memb strong{display:block;line-height:1.25;overflow-wrap:anywhere}
-.tick{width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;margin:6px}.hecho .tick{background:var(--ink);color:var(--bg)}.hecho strong{text-decoration:line-through;color:var(--soft)}
+.tick{position:relative;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;margin:6px}.hecho .tick{background:var(--ink);color:var(--bg)}.hecho strong{text-decoration:line-through;color:var(--soft)}
 .memb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;padding:10px 0}.memb .cuerpo{flex:1 1 200px}.renueva{font-weight:600}
 
 /* Diálogos */

@@ -1,16 +1,18 @@
 // Guarda la app para abrirla sin conexión y recibe los recordatorios.
-const CACHE = 'nosotros-5';
-const BASE = ['./', 'index.html', 'estilos.css', 'app.js', 'comun.js', 'datos.js', 'iconos.js', 'buscador.js', 'manifest.webmanifest', 'fuentes/bodoni.woff2', 'fuentes/figtree.woff2', 'vendor/firebase-app.js', 'vendor/firebase-auth.js', 'vendor/firebase-firestore.js', 'iconos/ai-192.png'];
+const CACHE = 'nosotros-6';
+const BASE = ['./', 'index.html', 'estilos.css', 'app.js', 'comun.js', 'datos.js', 'iconos.js', 'buscador.js', 'manifest.webmanifest', 'fuentes/bodoni.woff2', 'fuentes/figtree.woff2', 'vendor/firebase-cuentas.js', 'vendor/firebase-base.js', 'vendor/firebase-comun-FGF47V6Q.js', 'iconos/ai-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(x => new Request(x, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin || /\.(apk|json)$/.test(u.pathname) || u.pathname.includes('/descargas/')) return;
-  // Primero la red, para que los cambios lleguen; si no hay, lo guardado.
+  const fijo = /\/(vendor|fuentes|iconos)\//.test(u.pathname);
+  // Lo que no cambia sale de lo guardado; el resto, primero de la red para que los cambios lleguen.
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
+    if (fijo) { const g = await c.match(e.request); if (g) return g; }
     try {
-      const r = await fetch(e.request, /\/(vendor|fuentes|iconos)\//.test(u.pathname) ? {} : { cache: 'no-cache' });
+      const r = await fetch(e.request, fijo ? {} : { cache: 'no-cache' });
       if (r.ok) c.put(e.request, r.clone());
       return r;
     } catch (err) {

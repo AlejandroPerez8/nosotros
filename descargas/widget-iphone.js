@@ -75,10 +75,15 @@ async function compartir(base, cab, uid, d) {
   m.message = e.codigo ? 'La ubicación no se guardó. Revisa la conexión y ejecuta «Nosotros» otra vez.' : 'Abre Ajustes del iPhone > Privacidad y seguridad > Localización > Scriptable y elige «Al usar la app o los widgets». Luego ejecuta «Nosotros» otra vez.';
   m.addAction('Entendido'); await m.presentAlert();
 }
+// Si el iPhone no contesta, el widget se dibuja igual con lo último guardado.
+function aTiempo(p, seg) {
+  const t = new Timer(); t.timeInterval = seg * 1000;
+  return Promise.race([p, new Promise((_, no) => t.schedule(() => no(new Error('El iPhone no dio la ubicación a tiempo'))))]).finally(() => t.invalidate());
+}
 async function ubicarme(base, cab, uid, yo, nueva) {
   try {
     Location.setAccuracyToHundredMeters();
-    const l = await Location.current(), cuando = Date.now();
+    const l = await aTiempo(Location.current(), config.runsInWidget ? 10 : 30), cuando = Date.now();
     await pedir(`${base}ubicaciones/${uid}?${nueva ? '' : 'currentDocument.exists=true&'}updateMask.fieldPaths=lat&updateMask.fieldPaths=lng&updateMask.fieldPaths=precision&updateMask.fieldPaths=cuando`, { metodo: 'PATCH', cabeceras: { ...cab, 'Content-Type': 'application/json' }, cuerpo: JSON.stringify({ fields: { lat: { doubleValue: l.latitude }, lng: { doubleValue: l.longitude }, precision: { integerValue: String(Math.round(l.horizontalAccuracy || 100)) }, cuando: { integerValue: String(cuando) } } }) });
     yo.lat = l.latitude; yo.lng = l.longitude; yo.cuando = cuando; return null;
   } catch (e) { console.warn('Sin ubicación: ' + e); return e; }

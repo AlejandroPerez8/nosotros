@@ -46,4 +46,4 @@ El código es público, los datos no: solo entran las dos cuentas escritas en la
 - **Contraseñas:** no se guardan aquí.
 - Sin `config.json` completo, o agregando `?demo` a la dirección, la app abre con datos de ejemplo.
 
-Iconos: Phosphor (MIT). Letras: Gabarito y Figtree (OFL). `vendor/` contiene el SDK de Firebase (Apache 2.0).
+Iconos: Phosphor (MIT). Letras: Bodoni Moda y Figtree (OFL). `vendor/` contiene el SDK de Firebase (Apache 2.0) con solo lo que se usa.

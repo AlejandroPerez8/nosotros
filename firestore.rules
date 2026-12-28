@@ -1,31 +1,91 @@
 rules_version = '2';
+// Reemplaza UID_1 y UID_2 por los UID de las dos cuentas (Authentication > Usuarios) antes de publicar en la consola.
+//
+// Datos que se esperan (todo lo que no esté aquí se rechaza):
+//   eventos       titulo, tipo, fecha, hora, hasta, repite, desde, avisos, nota, por, creado
+//   planes        titulo, cuando, nota, hecho, eventoId, por, creado
+//   membresias    servicio, titular, usuario, renueva, ciclo, costo, nota, por, creado (nunca contraseñas)
+//   votos         titulo, peli, vista, vistaEl, cuando, por {uid: sí o no}
+//   fotos         mini (jpeg), texto, enWidget, por, creado; fotosGrandes: img (jpeg)
+//   resumen       solo «widget»: json, cuando. «pelis» lo escribe GitHub.
+//   usuarios, ubicaciones, suscripciones: cada persona escribe solo lo suyo.
+//   config, privado, avisosEnviados: los escribe GitHub, que no pasa por estas reglas.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function nosotros() {
-      return request.auth != null && request.auth.uid in ['UID_1', 'UID_2'];
+    function nosotros() { return request.auth != null && request.auth.uid in ['UID_1', 'UID_2']; }
+    function soy(uid) { return nosotros() && request.auth.uid == uid; }
+    function nuevo() { return request.resource.data; }
+
+    // Revisiones de un campo: si está, debe tener el tipo y el tamaño correctos.
+    function texto(d, k, max) { return !(k in d) || (d[k] is string && d[k].size() <= max); }
+    function lleno(d, k, max) { return d[k] is string && d[k].size() > 0 && d[k].size() <= max; }
+    function fecha(d, k) { return !(k in d) || d[k] == '' || (d[k] is string && d[k].matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')); }
+    function numero(d, k) { return !(k in d) || (d[k] is number && d[k] >= 0); }
+    function siNo(d, k) { return !(k in d) || d[k] is bool; }
+    function autoria(d) { return texto(d, 'por', 128) && numero(d, 'creado'); }
+    function jpeg(d, k, max) { return d[k] is string && d[k].size() <= max && d[k][0:15] == 'data:image/jpeg'; }
+
+    function evento(d) {
+      return d.keys().hasOnly(['titulo', 'tipo', 'fecha', 'hora', 'hasta', 'repite', 'desde', 'avisos', 'nota', 'por', 'creado'])
+        && lleno(d, 'titulo', 120) && lleno(d, 'fecha', 10) && fecha(d, 'fecha') && fecha(d, 'hasta')
+        && d.tipo in ['compromiso', 'cumple', 'aniversario', 'viaje', 'cine']
+        && (!('hora' in d) || d.hora == '' || (d.hora is string && d.hora.matches('^[0-9]{2}:[0-9]{2}$')))
+        && (!('repite' in d) || d.repite in ['', 'mensual', 'anual'])
+        && (!('desde' in d) || d.desde == null || (d.desde is int && d.desde >= 1900 && d.desde <= 2100))
+        && (!('avisos' in d) || (d.avisos is list && d.avisos.size() <= 7 && d.avisos.hasOnly(['h2', 0, 1, 3, 7, 15, 30])))
+        && texto(d, 'nota', 600) && autoria(d);
     }
-    function comunes(col) {
-      return col in ['eventos', 'planes', 'membresias', 'votos', 'fotos', 'fotosGrandes', 'resumen'];
+    function plan(d) {
+      return d.keys().hasOnly(['titulo', 'cuando', 'nota', 'hecho', 'eventoId', 'por', 'creado'])
+        && lleno(d, 'titulo', 120) && texto(d, 'cuando', 80) && texto(d, 'nota', 600) && siNo(d, 'hecho') && texto(d, 'eventoId', 64) && autoria(d);
     }
-    match /{col}/{id} {
-      allow read, write: if nosotros() && comunes(col);
+    function membresia(d) {
+      return d.keys().hasOnly(['servicio', 'titular', 'usuario', 'renueva', 'ciclo', 'costo', 'nota', 'por', 'creado'])
+        && lleno(d, 'servicio', 60) && texto(d, 'titular', 60) && texto(d, 'usuario', 120) && fecha(d, 'renueva')
+        && (!('ciclo' in d) || d.ciclo in ['', 'mensual', 'anual']) && texto(d, 'costo', 40) && texto(d, 'nota', 400) && autoria(d);
     }
+    function porCine(d, k, max) { return !(k in d) || (d[k] is map && d[k].keys().hasOnly(['CP', 'CC']) && texto(d[k], 'CP', max) && texto(d[k], 'CC', max)); }
+    function pelicula(p) {
+      return p is map && p.keys().hasOnly(['titulo', 'original', 'anio', 'fecha', 'fechas', 'urls', 'img'])
+        && lleno(p, 'titulo', 300) && texto(p, 'original', 300) && texto(p, 'anio', 20) && fecha(p, 'fecha')
+        && porCine(p, 'fechas', 10) && porCine(p, 'urls', 800) && texto(p, 'img', 800);
+    }
+    function voto(d) {
+      return d.keys().hasOnly(['titulo', 'peli', 'vista', 'vistaEl', 'cuando', 'por'])
+        && lleno(d, 'titulo', 300) && (!('peli' in d) || pelicula(d.peli)) && siNo(d, 'vista') && fecha(d, 'vistaEl') && numero(d, 'cuando')
+        && d.por is map && d.por.keys().hasOnly(['UID_1', 'UID_2']) && siNo(d.por, 'UID_1') && siNo(d.por, 'UID_2');
+    }
+    function foto(d) {
+      return d.keys().hasOnly(['mini', 'texto', 'enWidget', 'por', 'creado'])
+        && jpeg(d, 'mini', 60000) && texto(d, 'texto', 160) && siNo(d, 'enWidget') && autoria(d);
+    }
+    function ubicacion(d) {
+      return d.keys().hasOnly(['lat', 'lng', 'precision', 'cuando']) && d.keys().hasAll(['lat', 'lng', 'cuando'])
+        && d.lat is number && d.lat >= -90 && d.lat <= 90 && d.lng is number && d.lng >= -180 && d.lng <= 180
+        && numero(d, 'precision') && numero(d, 'cuando');
+    }
+
+    match /eventos/{id} { allow read, delete: if nosotros(); allow create, update: if nosotros() && evento(nuevo()); }
+    match /planes/{id} { allow read, delete: if nosotros(); allow create, update: if nosotros() && plan(nuevo()); }
+    match /membresias/{id} { allow read, delete: if nosotros(); allow create, update: if nosotros() && membresia(nuevo()); }
+    match /votos/{id} { allow read, delete: if nosotros(); allow create, update: if nosotros() && voto(nuevo()); }
+    match /fotos/{id} { allow read, delete: if nosotros(); allow create, update: if nosotros() && foto(nuevo()); }
+    match /fotosGrandes/{id} { allow read, delete: if nosotros(); allow create, update: if nosotros() && nuevo().keys().hasOnly(['img']) && jpeg(nuevo(), 'img', 1000000); }
+    match /resumen/{id} {
+      allow read: if nosotros();
+      allow create, update: if nosotros() && id == 'widget' && nuevo().keys().hasOnly(['json', 'cuando']) && lleno(nuevo(), 'json', 300000) && numero(nuevo(), 'cuando');
+    }
+
     // Lo ven los dos, pero cada uno solo cambia lo suyo.
-    match /usuarios/{uid} {
-      allow read: if nosotros();
-      allow write: if nosotros() && request.auth.uid == uid;
-    }
-    match /ubicaciones/{uid} {
-      allow read: if nosotros();
-      allow write: if nosotros() && request.auth.uid == uid;
-    }
+    match /usuarios/{uid} { allow read: if nosotros(); allow create, update: if soy(uid) && nuevo().keys().hasOnly(['nombre']) && lleno(nuevo(), 'nombre', 40); }
+    match /ubicaciones/{uid} { allow read: if nosotros(); allow delete: if soy(uid); allow create, update: if soy(uid) && ubicacion(nuevo()); }
+
+    // Permiso de cada celular para recibir recordatorios: nadie lo puede leer desde la app.
     match /suscripciones/{id} {
-      allow create: if nosotros() && request.resource.data.uid == request.auth.uid;
-      allow update: if nosotros() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid;
+      function suscripcion(d) { return d.keys().hasOnly(['json', 'uid', 'cuando']) && lleno(d, 'json', 4000) && numero(d, 'cuando') && d.uid == request.auth.uid; }
+      allow create: if nosotros() && suscripcion(nuevo());
+      allow update: if nosotros() && resource.data.uid == request.auth.uid && suscripcion(nuevo());
     }
-    match /config/{id} {
-      allow read: if nosotros();
-    }
-    // Lo demás (privado, avisosEnviados) queda cerrado para los celulares.
+    match /config/{id} { allow read: if nosotros(); }
   }
 }

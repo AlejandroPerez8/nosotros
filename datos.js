@@ -12,10 +12,13 @@ export async function conectar() {
 }
 
 async function firebase(cfg) {
-  const [A, U, F] = await Promise.all([import('./vendor/firebase-app.js'), import('./vendor/firebase-auth.js'), import('./vendor/firebase-firestore.js')]);
-  const app = A.initializeApp(cfg);
+  // La entrada solo necesita las cuentas; la base de datos, que pesa más, llega en paralelo sin frenarla.
+  const base = import('./vendor/firebase-base.js'); base.catch(() => {});
+  const U = await import('./vendor/firebase-cuentas.js');
+  const app = U.initializeApp(cfg);
   const auth = U.initializeAuth(app, { persistence: [U.indexedDBLocalPersistence, U.browserLocalPersistence] });
-  const db = F.initializeFirestore(app, { ignoreUndefinedProperties: true, localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
+  let abierta;
+  const conBase = () => abierta = abierta || base.catch(() => import('./vendor/firebase-base.js')).then(F => ({ F, db: F.initializeFirestore(app, { ignoreUndefinedProperties: true, localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }) })).catch(e => { abierta = null; throw e; });
   // Sin conexión, Firestore guarda en el celular y sincroniza después; no hay que quedarse esperando.
   const sinEsperar = p => Promise.race([p, new Promise(r => setTimeout(r, 5000))]);
   return {
@@ -25,13 +28,18 @@ async function firebase(cfg) {
     recuperar: correo => U.sendPasswordResetEmail(auth, correo),
     salir: () => U.signOut(auth),
     // cb recibe (lista, vieneDelServidor)
-    escuchar: (col, cb, error, op = {}) => F.onSnapshot(
-      op.orden ? F.query(F.collection(db, col), F.orderBy(op.orden, 'desc'), F.limit(op.limite || 500)) : F.collection(db, col),
-      { includeMetadataChanges: true },
-      s => cb(s.docs.map(d => ({ ...d.data(), id: d.id })), !s.metadata.fromCache), error),
-    leer: async (col, id) => { const s = await F.getDoc(F.doc(db, col, id)); return s.exists() ? { ...s.data(), id } : null; },
-    guardar: async (col, id, datos) => { id = id || nuevoId(); const { id: _, ...d } = datos; await sinEsperar(F.setDoc(F.doc(db, col, id), d, { merge: true })); return id; },
-    borrar: (col, id) => sinEsperar(F.deleteDoc(F.doc(db, col, id))),
+    escuchar: (col, cb, error, op = {}) => {
+      let dejar = null, fin = false;
+      conBase().then(({ F, db }) => {
+        if (fin) return;
+        dejar = F.onSnapshot(op.orden ? F.query(F.collection(db, col), F.orderBy(op.orden, 'desc'), F.limit(op.limite || 500)) : F.collection(db, col),
+          { includeMetadataChanges: true }, s => cb(s.docs.map(d => ({ ...d.data(), id: d.id })), !s.metadata.fromCache), error);
+      }).catch(error);
+      return () => { fin = true; dejar?.(); };
+    },
+    leer: async (col, id) => { const { F, db } = await conBase(), s = await F.getDoc(F.doc(db, col, id)); return s.exists() ? { ...s.data(), id } : null; },
+    guardar: async (col, id, datos) => { id = id || nuevoId(); const { id: _, ...d } = datos, { F, db } = await conBase(); await sinEsperar(F.setDoc(F.doc(db, col, id), d, { merge: true })); return id; },
+    borrar: async (col, id) => { const { F, db } = await conBase(); return sinEsperar(F.deleteDoc(F.doc(db, col, id))); },
   };
 }
 
