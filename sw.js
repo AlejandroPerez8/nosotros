@@ -1,7 +1,7 @@
 // Guarda la app para abrirla sin conexión y recibe los recordatorios.
-const CACHE = 'nosotros-1';
+const CACHE = 'nosotros-2';
 const BASE = ['./', 'index.html', 'estilos.css', 'app.js', 'comun.js', 'datos.js', 'iconos.js', 'manifest.webmanifest', 'fuentes/gabarito.woff2', 'fuentes/figtree.woff2', 'vendor/firebase-app.js', 'vendor/firebase-auth.js', 'vendor/firebase-firestore.js', 'iconos/icono-192.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(x => new Request(x, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
@@ -10,7 +10,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     try {
-      const r = await fetch(e.request);
+      const r = await fetch(e.request, /\/(vendor|fuentes|iconos)\//.test(u.pathname) ? {} : { cache: 'no-cache' });
       if (r.ok) c.put(e.request, r.clone());
       return r;
     } catch (err) {
