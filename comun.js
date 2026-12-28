@@ -161,15 +161,22 @@ export function fusionarPelis(items, hoy) {
 }
 
 // ---- Resumen que leen los widgets ----
-export function resumenWidget({ eventos, membresias, pelis = [], votos = {}, fotos = [], nombres = {}, hoy }) {
+/** Las películas con corazón que faltan por ver: primero las que están por estrenarse y luego las últimas que agregaron. */
+export function porVer({ votos = [], pelis = [], hoy, vistas = false }) {
+  return votos.filter(v => vistas ? v.vista : !v.vista && Object.values(v.por || {}).some(Boolean)).map(v => {
+    const p = pelis.find(x => x.clave === v.id) || {}, g = v.peli || {}, fecha = p.fecha || g.fecha || '';
+    return { clave: v.id, titulo: p.titulo || g.titulo || v.titulo || 'Sin título', original: p.original || g.original || '', anio: g.anio || fecha.slice(0, 4), fecha, fechas: p.fechas || g.fechas || {}, urls: p.urls || g.urls || {}, img: p.img || g.img || '', cuando: v.cuando || 0 };
+  }).sort((a, b) => { const x = a.fecha >= hoy ? a.fecha : '9', y = b.fecha >= hoy ? b.fecha : '9'; return x < y ? -1 : x > y ? 1 : b.cuando - a.cuando || (a.titulo < b.titulo ? -1 : 1); });
+}
+
+export function resumenWidget({ eventos, membresias, pelis = [], votos = [], fotos = [], nombres = {}, hoy }) {
   const fin = sumar(hoy, 400);
   const lista = agenda({ eventos, membresias, desde: hoy, hasta: fin, festivos: false }).filter(o => o.tipo !== 'membresia').slice(0, 40)
     .map(o => ({ f: o.fecha, u: o.hasta, h: o.hora, t: tituloCon(o) }));
-  const proximas = pelis.filter(p => p.fecha >= hoy), queridas = proximas.filter(p => Object.keys(votos[p.clave] || {}).length);
   return {
     eventos: lista,
     feriados: [...feriados(+hoy.slice(0, 4)), ...feriados(+hoy.slice(0, 4) + 1)].filter(f => f.fecha >= hoy).slice(0, 20).map(f => ({ f: f.fecha, t: f.titulo })),
-    pelis: (queridas.length ? queridas : proximas).slice(0, 12).map(p => ({ f: p.fecha, t: p.titulo, i: p.img })),
+    pelis: porVer({ votos, pelis, hoy }).slice(0, 30).map(p => ({ f: p.fecha >= hoy ? p.fecha : '', t: p.titulo, i: p.img })),
     fotos: fotos.slice(0, 30), nombres,
   };
 }

@@ -38,7 +38,7 @@ export async function correr(db, push, { hoy, minutos }, sitio) {
   const pelis = JSON.parse((await db.doc('resumen/pelis').get()).data()?.json || '{}').pelis || [];
   const json = JSON.stringify(resumenWidget({
     eventos, membresias, pelis, hoy, fotos: fotos.map(f => f.id).sort(), nombres: Object.fromEntries(usuarios.map(u => [u.id, u.nombre])),
-    votos: Object.fromEntries(votos.map(v => [v.id, Object.fromEntries(Object.entries(v.por || {}).filter(x => x[1]))])),
+    votos,
   }));
   if ((await db.doc('resumen/widget').get()).data()?.json !== json) await db.doc('resumen/widget').set({ json, cuando: Date.now() });
   return { eventos: eventos.length, celulares: subs.length, pendientes: pendientes.length, enviados, fallidos };

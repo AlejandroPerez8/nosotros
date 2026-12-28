@@ -1,6 +1,7 @@
 import { conectar } from './datos.js';
 import { ICONOS, MONOGRAMA } from './iconos.js';
 import * as c from './comun.js';
+import { buscarPelis, detalles } from './buscador.js';
 
 // ---------- Utilidades ----------
 const el = (t, a = {}, ...hijos) => {
@@ -63,11 +64,12 @@ const imagen = (src, a = {}) => {
 
 // ---------- Estado ----------
 let D;
-const S = { yo: null, eventos: [], membresias: [], planes: [], votos: [], fotos: [], ubicaciones: [], usuarios: [], resumen: [], pelis: [], pelisFecha: '', listo: {}, vista: 'inicio', mes: hoy().slice(0, 7), dia: '', filtro: 'todas', busca: '' };
+const S = { yo: null, eventos: [], membresias: [], planes: [], votos: [], fotos: [], ubicaciones: [], usuarios: [], resumen: [], pelis: [], pelisFecha: '', listo: {}, vista: 'inicio', mes: hoy().slice(0, 7), dia: '', filtro: 'todas', busca: '', catalogo: { q: '', lista: [], estado: '' } };
 const VISTAS = { inicio: 'Inicio', calendario: 'Calendario', cine: 'Cine', fotos: 'Fotos', planes: 'Planes', membresias: 'Membresías', ajustes: 'Ajustes' };
 const nombre = uid => S.usuarios.find(u => u.id === uid)?.nombre || (uid === S.yo?.uid ? 'Tú' : 'Tu pareja');
 const pareja = () => S.usuarios.find(u => u.id !== S.yo.uid) || S.ubicaciones.find(u => u.id !== S.yo.uid);
-const votosDe = clave => { const v = S.votos.find(x => x.id === clave)?.por || {}; return Object.keys(v).filter(k => v[k]); };
+const queremos = () => c.porVer({ votos: S.votos, pelis: S.pelis, hoy: hoy() }), yaVistas = () => c.porVer({ votos: S.votos, pelis: S.pelis, hoy: hoy(), vistas: true });
+const votosDe = clave => { const v = S.votos.find(x => x.id === clave); if (!v || v.vista) return []; return Object.keys(v.por || {}).filter(k => v.por[k]); };
 const agendaDe = (dias = 400, festivos = true) => c.agenda({ eventos: S.eventos, membresias: S.membresias, desde: hoy(), hasta: c.sumar(hoy(), dias), festivos });
 
 // ---------- Arranque ----------
@@ -110,9 +112,11 @@ function programarResumen() {
   clearTimeout(relojResumen);
   relojResumen = setTimeout(() => {
     if (D.demo || !['eventos', 'membresias', 'votos', 'fotos', 'usuarios'].every(k => S.listo[k]) || !S.pelis.length) return;
+    // A las que agregaron antes les falta guardar la ficha: así siguen en la lista cuando salgan de la cartelera.
+    for (const v of S.votos) { const p = !v.peli && S.pelis.find(x => x.clave === v.id); if (p) D.guardar('votos', v.id, { peli: ficha(p) }).catch(e => console.warn(e)); }
     const json = JSON.stringify(c.resumenWidget({
       eventos: S.eventos, membresias: S.membresias, pelis: S.pelis, hoy: hoy(),
-      votos: Object.fromEntries(S.votos.map(v => [v.id, Object.fromEntries(votosDe(v.id).map(u => [u, true]))])),
+      votos: S.votos,
       fotos: S.fotos.filter(f => f.enWidget).map(f => f.id).sort(), nombres: Object.fromEntries(S.usuarios.map(u => [u.id, u.nombre])),
     }));
     if (json !== S.resumen.find(x => x.id === 'widget')?.json) D.guardar('resumen', 'widget', { json, cuando: Date.now() }).catch(e => console.warn(e));
@@ -156,6 +160,7 @@ function armazon() {
 function ir(v) { S.vista = v; history.replaceState(null, '', '#' + v); pintar(); scrollTo(0, 0); }
 function pintar() {
   const caja = $('#vista'); if (!caja) return;
+  if (S.vista === 'cine' && document.activeElement?.id === 'busca') return pintarResultados(); // sin tocar la caja donde se escribe
   const foco = document.activeElement?.id, sel = document.activeElement?.selectionStart, rieles = [...caja.querySelectorAll('[data-riel]')].map(r => [r.dataset.riel, r.scrollLeft]);
   const y = scrollY;
   caja.className = 'v-' + S.vista;
@@ -198,15 +203,15 @@ function inicio() {
     el('span', { clase: 'que' }, c.tituloCon(sig)), el('span', { clase: 'cuando' }, mayus(larga(sig.fecha)) + (sig.hora ? `, ${c.hora12(sig.hora)}` : '')))
     : el('button', { clase: 'cuenta', onclick: () => dlgEvento() }, el('span', { clase: 'que' }, S.listo.eventos ? '¿Qué sigue?' : 'Cargando…'), S.listo.eventos && el('span', { clase: 'cuando' }, 'Agrega el primer evento')));
 
-  const pelis = S.pelis.filter(p => p.fecha >= hoy()), queridas = pelis.filter(p => votosDe(p.clave).length), muestra = [...queridas, ...pelis.filter(p => !queridas.includes(p))].slice(0, 12);
+  const lasQue = queremos();
   const festivo = lista.find(o => o.tipo === 'feriado');
   const vistas = new Set(), resto = lista.filter(o => o !== sig && !['feriado', 'especial'].includes(o.tipo) && !(vistas.has(o.id) || !vistas.add(o.id))).slice(0, 4);
   return [heroe, distancia(),
     el('section', { clase: 'banda' }, el('div', { clase: 'tit' }, el('h2', {}, 'Lo que sigue'), el('button', { clase: 'btn chico', onclick: () => dlgEvento() }, ico('mas', 18), 'Evento')),
       resto.length ? resto.map(fila) : el('p', { clase: 'vacio' }, 'Nada más por ahora.'),
       festivo && el('p', { clase: 'festivo' }, ico('bandera', 18), el('span', {}, 'Próximo festivo: ', el('strong', {}, festivo.titulo), `, ${corta(festivo.fecha)} (${falta(festivo)})`))),
-    muestra.length ? el('section', { clase: 'banda oscura' }, el('div', { clase: 'tit' }, el('h2', {}, 'Pronto en cine'), el('button', { clase: 'btn chico', onclick: () => ir('cine') }, 'Ver todas')),
-      el('div', { clase: 'riel', 'data-riel': 'cine' }, muestra.map(p => poster(p, true)))) : null,
+    el('section', { clase: 'banda oscura' }, el('div', { clase: 'tit' }, el('h2', {}, 'Queremos ver'), el('button', { clase: 'btn chico', onclick: () => { S.filtro = lasQue.length ? 'quiero' : 'todas'; ir('cine'); } }, lasQue.length ? 'Ver todas' : [ico('lupa', 18), 'Buscar'])),
+      lasQue.length ? el('div', { clase: 'riel', 'data-riel': 'cine' }, lasQue.slice(0, 20).map(p => poster(p, true))) : el('p', { clase: 'nada' }, S.listo.votos ? 'Busquen una película y toquen el corazón: aparecerá aquí y en el widget.' : 'Cargando…')),
     planesAbiertos().length ? el('section', { clase: 'banda' }, el('div', { clase: 'tit' }, el('h2', {}, 'Planes sin fecha'), el('button', { clase: 'btn chico', onclick: () => ir('planes') }, 'Ver lista')),
       el('ul', { clase: 'lista-planes' }, planesAbiertos().slice(0, 3).map(p => el('li', {}, el('strong', {}, p.titulo), p.cuando && el('small', {}, p.cuando))))) : null];
 }
@@ -257,30 +262,76 @@ function calendario() {
 
 // ---------- Cine ----------
 const CINES = { CP: 'Cineprox', CC: 'Cine Colombia' };
+const proxima = p => p.fecha >= hoy();
+const ficha = p => ({ titulo: p.titulo, original: p.original || '', anio: p.anio || (p.fecha || '').slice(0, 4), fecha: p.fecha || '', fechas: p.fechas || {}, urls: p.urls || {}, img: p.img || '' });
 function poster(p, compacto) {
-  const v = votosDe(p.clave), mio = v.includes(S.yo.uid), distintas = p.fechas.CP && p.fechas.CC && p.fechas.CP !== p.fechas.CC;
+  const v = votosDe(p.clave), mio = v.includes(S.yo.uid), distintas = p.fechas.CP && p.fechas.CC && p.fechas.CP !== p.fechas.CC, dos = v.length > 1 ? 'Los dos. ' : '';
   return el('article', { clase: 'peli' },
-    el('button', { clase: 'afiche', 'aria-label': `Ver ${p.titulo}`, onclick: () => dlgPeli(p) }, el('span', { clase: 'sinfoto' }, p.titulo), imagen(p.img, { alt: `Afiche de ${p.titulo}` }), el('span', { clase: 'plazo' }, falta(p))),
-    el('button', { clase: 'querer' + (mio ? ' si' : ''), 'aria-pressed': String(mio), 'aria-label': mio ? `Quitar ${p.titulo} de las que queremos ver` : `Queremos ver ${p.titulo}`, onclick: () => votar(p) }, ico(v.length ? 'corazonLleno' : 'corazon', 20), v.length > 1 ? el('span', {}, 'Los dos') : null),
-    el('strong', {}, p.titulo), el('small', {}, corta(p.fecha)),
-    compacto ? null : el('small', { clase: 'cines' }, distintas ? `Cineprox ${corta(p.fechas.CP)}, Cine Colombia ${corta(p.fechas.CC)}` : Object.keys(p.fechas).map(k => CINES[k]).join(' y ')));
+    el('button', { clase: 'afiche', 'aria-label': `Ver ${p.titulo}`, onclick: () => dlgPeli(p) }, el('span', { clase: 'sinfoto' }, p.titulo), imagen(p.img, { alt: '' }), proxima(p) && el('span', { clase: 'plazo' }, falta(p))),
+    el('button', { clase: 'querer' + (mio ? ' si' : ''), 'aria-pressed': String(mio), 'aria-label': dos + (mio ? `Quitar ${p.titulo} de las que queremos ver` : `Queremos ver ${p.titulo}`), onclick: () => votar(p) }, ico(v.length ? 'corazonLleno' : 'corazon', 20), dos && el('span', {}, 'Los dos')),
+    el('strong', {}, p.titulo), el('small', {}, proxima(p) ? corta(p.fecha) : p.anio || (p.fecha || '').slice(0, 4)),
+    compacto ? null : proxima(p) ? el('small', { clase: 'cines' }, distintas ? `Cineprox ${corta(p.fechas.CP)}, Cine Colombia ${corta(p.fechas.CC)}` : Object.keys(p.fechas).map(k => CINES[k]).join(' y ')) : p.original && el('small', {}, p.original));
 }
-const votar = p => intentar(() => D.guardar('votos', p.clave, { titulo: p.titulo, por: { [S.yo.uid]: !votosDe(p.clave).includes(S.yo.uid) } }));
+const votar = p => {
+  const quiero = !votosDe(p.clave).includes(S.yo.uid), habia = S.votos.find(x => x.id === p.clave);
+  return intentar(() => D.guardar('votos', p.clave, { titulo: p.titulo, peli: ficha(p), vista: false, cuando: habia?.cuando || Date.now(), por: { ...(habia?.vista ? Object.fromEntries(Object.keys(habia.por || {}).map(k => [k, false])) : {}), [S.yo.uid]: quiero } }), quiero ? 'Agregada a las que queremos ver' : 'Quitada de la lista');
+};
+const marcarVista = (p, si) => intentar(() => D.guardar('votos', p.clave, { vista: si, ...(si ? { vistaEl: hoy() } : {}) }), si ? 'Marcada como vista' : 'De vuelta en la lista');
+
+let relojBusca, corteBusca;
+function buscar(t) {
+  S.busca = t; clearTimeout(relojBusca); corteBusca?.abort();
+  const q = t.trim();
+  if (c.normal(q).length < 2) S.catalogo = { q: '', lista: [], estado: '' };
+  else {
+    S.catalogo = { q, lista: [], estado: 'buscando' };
+    relojBusca = setTimeout(() => {
+      const corte = corteBusca = new AbortController();
+      const poner = x => { if (!corte.signal.aborted) { S.catalogo = { q, ...x }; pintarResultados(); } };
+      buscarPelis(q, corte.signal, lista => poner({ lista, estado: 'listo' })).catch(e => { console.warn(e); poner({ lista: [], estado: 'error' }); });
+    }, 350);
+  }
+  pintarResultados();
+}
+function pintarResultados() { const r = $('#resultados'); if (r) r.replaceChildren(...resultados().flat().filter(Boolean)); }
 function cine() {
-  const futuras = S.pelis.filter(p => p.fecha >= hoy()), q = c.normal(S.busca);
-  const ver = futuras.filter(p => (S.filtro === 'todas' || (S.filtro === 'quiero' ? votosDe(p.clave).length : p.fechas[S.filtro])) && (!q || c.normal(p.titulo + ' ' + p.original).includes(q)));
+  return [cabeza('Cine'),
+    el('div', { clase: 'filtros' }, el('div', { clase: 'lupa' }, ico('lupa', 20), el('input', { id: 'busca', type: 'search', enterkeyhint: 'search', autocomplete: 'off', placeholder: 'Buscar cualquier película', 'aria-label': 'Buscar cualquier película', valor: S.busca, oninput: e => buscar(e.target.value), onkeydown: e => { if (e.key === 'Enter') e.target.blur(); } }))),
+    el('div', { id: 'resultados' }, resultados())];
+}
+function resultados() {
+  const futuras = S.pelis.filter(proxima), q = c.normal(S.busca), cuadros = l => el('section', { clase: 'pelis' }, l.map(p => poster(p)));
+  if (q.length >= 2) {
+    const deCine = futuras.filter(p => c.normal(p.titulo + ' ' + p.original).includes(q)), k = S.catalogo;
+    const repetida = r => S.pelis.some(p => [p.titulo, p.original].some(t => t && [r.titulo, r.original].some(x => x && c.normal(x) === c.normal(t))) && (!r.anio || Math.abs(r.anio - p.fecha.slice(0, 4)) <= 1));
+    const resto = k.lista.filter(r => !repetida(r));
+    return [
+      deCine.length ? [el('h2', { clase: 'sub' }, 'Próximos estrenos'), cuadros(deCine)] : null,
+      resto.length ? [el('h2', { clase: 'sub' }, deCine.length ? 'Más películas' : 'Películas'), cuadros(resto)] : null,
+      el('p', { clase: 'vacio ancho', role: 'status' }, k.estado === 'buscando' ? 'Buscando…' : k.estado === 'error' ? 'No se pudo buscar. Revisa la conexión e intenta de nuevo.' : !resto.length && !deCine.length ? 'No encontré esa película. Prueba con otro nombre o con el título original.' : ''),
+      resto.length ? el('p', { clase: 'fuente' }, 'Catálogo de Cinemeta, con títulos de Wikidata.') : null].flat(2);
+  }
+  const vistas = yaVistas(), lista = queremos();
+  if (S.filtro === 'vistas' && !vistas.length) S.filtro = 'quiero';
+  const ver = S.filtro === 'quiero' ? lista : S.filtro === 'vistas' ? vistas : S.filtro === 'todas' ? futuras : futuras.filter(p => p.fechas[S.filtro]);
   const chip = (k, t) => el('button', { clase: 'chip', 'aria-pressed': String(S.filtro === k), onclick: () => { S.filtro = k; pintar(); } }, t);
-  return [cabeza('Pronto en cine'),
-    el('div', { clase: 'filtros' }, el('div', { clase: 'chips' }, chip('todas', 'Todas'), chip('quiero', 'Queremos verla'), chip('CP', 'Cineprox'), chip('CC', 'Cine Colombia')),
-      el('input', { id: 'busca', type: 'search', placeholder: 'Buscar película', 'aria-label': 'Buscar película', valor: S.busca, oninput: e => { S.busca = e.target.value; pintar(); } })),
-    ver.length ? el('section', { clase: 'pelis' }, ver.map(p => poster(p))) : el('p', { clase: 'vacio ancho' }, S.filtro === 'quiero' ? 'Toca el corazón de una película para guardarla aquí.' : futuras.length ? 'Ninguna coincide.' : S.pelisFecha ? 'No hay estrenos próximos en la lista.' : 'Cargando la cartelera…'),
-    S.pelisFecha && el('p', { clase: 'fuente' }, `Datos de cineprox.com y cinecolombia.com, revisados ${hace(Date.parse(S.pelisFecha))}. Las fechas pueden cambiar.`)];
+  return [el('div', { clase: 'chips filtro' }, chip('todas', 'Estrenos'), chip('quiero', lista.length ? `Queremos ver (${lista.length})` : 'Queremos ver'), chip('CP', 'Cineprox'), chip('CC', 'Cine Colombia'), vistas.length ? chip('vistas', 'Ya las vimos') : null),
+    ver.length ? cuadros(ver) : el('p', { clase: 'vacio ancho' }, S.filtro === 'quiero' ? 'Busca una película, vieja o nueva, y toca el corazón para guardarla aquí.' : S.pelisFecha ? 'No hay estrenos próximos en la lista.' : 'Cargando la cartelera…'),
+    S.pelisFecha && !['quiero', 'vistas'].includes(S.filtro) ? el('p', { clase: 'fuente' }, `Datos de cineprox.com y cinecolombia.com, revisados ${hace(Date.parse(S.pelisFecha))}. Las fechas pueden cambiar.`) : null];
 }
 function dlgPeli(p) {
-  const cuando = p.fechas.CP && p.fechas.CC && p.fechas.CP !== p.fechas.CC ? `Cineprox: ${larga(p.fechas.CP)}. Cine Colombia: ${larga(p.fechas.CC)}.` : `${mayus(larga(p.fecha))}, ${falta(p)}.`;
-  const d = dialogo(p.titulo, el('div', { clase: 'ficha' }, imagen(p.img, { alt: `Afiche de ${p.titulo}` }), el('div', {}, p.original && el('p', {}, p.original), el('p', {}, cuando),
-    el('button', { clase: 'btn fuerte', onclick: () => { d.close(); dlgEvento(null, { titulo: `Cine: ${p.titulo}`, fecha: p.fecha, tipo: 'cine', avisos: ['h2', 1] }); } }, ico('calendario', 18), 'Agendar ida'),
-    Object.entries(p.urls).filter(([, u]) => /^https:\/\/www\.(cineprox|cinecolombia)\.com\//.test(u)).map(([k, u]) => el('a', { clase: 'btn', href: u, target: '_blank', rel: 'noopener' }, `Ver en ${CINES[k]}`, ico('enlace', 18))))));
+  const voto = S.votos.find(x => x.id === p.clave), quieren = votosDe(p.clave), mio = quieren.includes(S.yo.uid), dato = el('p', { clase: 'dato' });
+  const cuando = !proxima(p) ? '' : p.fechas.CP && p.fechas.CC && p.fechas.CP !== p.fechas.CC ? `Cineprox: ${larga(p.fechas.CP)}. Cine Colombia: ${larga(p.fechas.CC)}.` : `${mayus(larga(p.fecha))}, ${falta(p)}.`;
+  const cerrar = f => async () => { if (await f()) d.close(); };
+  const d = dialogo(p.titulo, el('div', { clase: 'ficha' }, imagen(p.img, { alt: `Afiche de ${p.titulo}` }), el('div', {},
+    (p.original || !proxima(p)) && el('p', {}, [p.original, !proxima(p) && p.anio].filter(Boolean).join(', ')), cuando && el('p', {}, cuando), dato,
+    voto?.vista ? el('button', { clase: 'btn fuerte', onclick: cerrar(() => marcarVista(p, false)) }, 'Volver a la lista')
+      : el('button', { clase: 'btn' + (mio ? '' : ' fuerte'), onclick: cerrar(() => votar(p)) }, ico(mio ? 'corazonLleno' : 'corazon', 18), mio ? 'Quitar de la lista' : 'Queremos verla'),
+    quieren.length ? el('button', { clase: 'btn', onclick: cerrar(() => marcarVista(p, true)) }, ico('check', 18), 'Ya la vimos') : null,
+    el('button', { clase: 'btn', onclick: () => { d.close(); dlgEvento(null, { titulo: `${proxima(p) ? 'Cine' : 'Ver'}: ${p.titulo}`, fecha: proxima(p) ? p.fecha : hoy(), tipo: 'cine', avisos: ['h2', 1] }); } }, ico('calendario', 18), 'Agendar'),
+    Object.entries(p.urls).filter(([, u]) => proxima(p) && /^https:\/\/www\.(cineprox|cinecolombia)\.com\//.test(u)).map(([k, u]) => el('a', { clase: 'btn', href: u, target: '_blank', rel: 'noopener' }, `Ver en ${CINES[k]}`, ico('enlace', 18))),
+    /^tt\d+$/.test(p.clave) && el('a', { clase: 'btn', href: `https://www.imdb.com/title/${p.clave}/`, target: '_blank', rel: 'noopener' }, 'Ver en IMDb', ico('enlace', 18)))));
+  if (/^tt/.test(p.clave)) detalles(p.clave).then(x => { dato.textContent = [x?.duracion && `Dura ${x.duracion}.`, x?.nota && `Nota en IMDb: ${x.nota}.`].filter(Boolean).join(' '); }).catch(() => {});
 }
 
 // ---------- Fotos ----------
@@ -414,7 +465,7 @@ async function activarAvisos() {
   await intentar(async () => {
     const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: aBytes(conf.publica) });
     const j = JSON.stringify(sub), h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint)))].slice(0, 10).map(x => x.toString(16).padStart(2, '0')).join('');
-    await D.guardar('suscripciones', h, { json: j, uid: S.yo.uid, cuando: Date.now() }); return true;
+    await D.guardar('suscripciones', `${S.yo.uid}_${h}`, { json: j, uid: S.yo.uid, cuando: Date.now() }); return true;
   }, 'Listo: los recordatorios llegarán a este celular');
   pintar();
 }

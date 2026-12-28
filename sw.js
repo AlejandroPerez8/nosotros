@@ -1,6 +1,6 @@
 // Guarda la app para abrirla sin conexión y recibe los recordatorios.
-const CACHE = 'nosotros-3';
-const BASE = ['./', 'index.html', 'estilos.css', 'app.js', 'comun.js', 'datos.js', 'iconos.js', 'manifest.webmanifest', 'fuentes/bodoni.woff2', 'fuentes/figtree.woff2', 'vendor/firebase-app.js', 'vendor/firebase-auth.js', 'vendor/firebase-firestore.js', 'iconos/ai-192.png'];
+const CACHE = 'nosotros-4';
+const BASE = ['./', 'index.html', 'estilos.css', 'app.js', 'comun.js', 'datos.js', 'iconos.js', 'buscador.js', 'manifest.webmanifest', 'fuentes/bodoni.woff2', 'fuentes/figtree.woff2', 'vendor/firebase-app.js', 'vendor/firebase-auth.js', 'vendor/firebase-firestore.js', 'iconos/ai-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(x => new Request(x, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

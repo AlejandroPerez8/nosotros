@@ -3,7 +3,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#12110f);--ink:light-dark(#14130f,#f4f1e8);--soft:light-dark(#69655b,#a9a498);--tenue:light-dark(#efece2,#24221d);--medio:light-dark(#ddd8ca,#38352e);--negro:light-dark(#14130f,#000);--marfil:#fbfaf6;--linea:light-dark(#dcd7c9,#35322b);--alerta:light-dark(#a3211a,#ff9d94);--abajo:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:80px}
+html{scroll-padding:80px 0 100px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
 h1,h2{font-family:Bodoni,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:36px;font-weight:500;font-variation-settings:'opsz' 22}h2{font-size:25px;font-weight:600}h2,.arriba,.persona,.linea strong,.sinfoto,.que{font-variation-settings:'opsz' 13}
@@ -79,7 +79,8 @@ nav a .i{height:26px}nav a[aria-current]{color:var(--ink)}
 .dia.fest{color:var(--soft)}.dia.hoy{background:var(--ink);color:var(--bg)}.dia.sel{box-shadow:inset 0 0 0 2px var(--ink)}.dia.hoy.sel{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--bg)}
 
 /* Cine */
-.filtros{padding:0 20px 14px;display:grid;gap:10px}.filtros input{border:0;background:var(--tenue);border-radius:6px;padding:11px 18px;font-size:16px;width:100%}
+.filtros{padding:0 20px 14px}.lupa{position:relative}.lupa svg{position:absolute;left:14px;top:50%;translate:0 -50%;pointer-events:none}.filtros input{border:0;background:var(--tenue);border-radius:6px;padding:13px 14px 13px 44px;font-size:16px;width:100%}
+.chips.filtro{padding:0 20px 18px}.sub{padding:8px 20px 14px}.pelis+.sub{padding-top:30px}.vacio.ancho:empty{display:none}.nada{color:#bdb8ab;padding:6px 20px 8px 0;max-width:44ch}.dato:empty{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:40px;padding:7px 15px;border-radius:6px;background:var(--tenue);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 .chip[aria-pressed=true],.chip:has(:checked){background:var(--ink);color:var(--bg)}.chip input{position:absolute;opacity:0;width:1px;height:1px}.chip:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
 .pelis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px;padding:4px 20px}

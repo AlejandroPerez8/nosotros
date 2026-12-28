@@ -137,12 +137,43 @@ function km(s, d, tam = 15) {
   const i = f.addImage(SFSymbol.named('location.fill').image); i.imageSize = new Size(12, 12); i.tintColor = tinta;
   texto(f, x ? x.t : 'Sin distancia', tam, tinta); if (x && x.t !== 'Juntos' && x.hace !== 'ahora') texto(f, x.hace, 11, suave, false);
 }
-async function pelicula(s, d, ancho) {
-  const p = (d.pelis || []).find(x => x.f >= hoy()); if (!p) return;
-  const f = s.addStack(); f.spacing = 8; f.centerAlignContent();
-  if (/^https:/.test(p.i || '')) try { const r = new Request(p.i); r.timeoutInterval = 8; const i = f.addImage(await r.loadImage()); i.imageSize = new Size(ancho, ancho * 1.5); i.cornerRadius = 3; i.applyFillingContentMode(); } catch (e) { /* sin afiche */ }
-  const v = f.addStack(); v.layoutVertically(); const n = faltan(p.f);
-  texto(v, n === 0 ? 'Hoy en cine' : n === 1 ? 'Mañana en cine' : `En cine en ${n} días`, 11, suave); texto(v, p.t, 14, tinta, true, 3);
+// Un estreno que está por llegar va de primero; las demás de la lista se turnan cada seis horas.
+function delMomento(l, n) {
+  const pronto = l.filter(p => p.f && p.f >= hoy() && faltan(p.f) <= 30).slice(0, 1), resto = l.filter(p => p !== pronto[0]), k = n - pronto.length, t = Math.floor(Date.now() / 216e5) * k;
+  return [...pronto, ...resto.map((_, i) => resto[(i + t) % resto.length]).slice(0, k)];
+}
+const archivo = u => fm.joinPath(carpeta, 'p' + u.replace(/[^a-zA-Z0-9]/g, '').slice(-70) + '.img');
+async function afiche(p) {
+  if (!/^https:/.test(p.i || '')) return null;
+  const f = archivo(p.i);
+  if (fm.fileExists(f)) return Image.fromFile(f);
+  try { const r = new Request(p.i); r.timeoutInterval = 8; const i = await r.loadImage(); if (!i || !i.size.width) return null; fm.writeImage(f, i); return i; } catch (e) { return null; }
+}
+async function peliculas(s, d, ancho, max) {
+  const l = delMomento((d.pelis || []).filter(p => p.t), max); if (!l.length) return;
+  const n = l[0].f && l[0].f >= hoy() ? faltan(l[0].f) : -1, plazo = n === 0 ? 'hoy' : n === 1 ? 'mañana' : `en ${n} días`;
+  texto(s, n < 0 ? 'Queremos ver' : l.length === 1 ? `En cine ${plazo}` : `Estreno ${plazo}`, 12, suave); s.addSpacer(5);
+  const f = s.addStack(); f.spacing = 6; f.centerAlignContent();
+  const fotos = await Promise.all(l.map(afiche));
+  l.forEach((p, x) => {
+    if (fotos[x]) { const i = f.addImage(fotos[x]); i.imageSize = new Size(ancho, ancho * 1.5); i.cornerRadius = 3; i.applyFillingContentMode(); return; }
+    const c = f.addStack(); c.size = new Size(ancho, ancho * 1.5); c.backgroundColor = new Color('#DDD8CA'); c.cornerRadius = 3; c.setPadding(3, 3, 3, 3); texto(c, p.t, 9, NEGRO, true, 4);
+  });
+  if (l.length === 1) texto(f, l[0].t, 14, tinta, true, 3);
+  const usados = (d.pelis || []).map(p => archivo(p.i || '').split('/').pop());
+  for (const x of fm.listContents(carpeta)) if (x.endsWith('.img') && !usados.includes(x)) fm.remove(fm.joinPath(carpeta, x)); // ya no están en la lista
+}
+// Dos veces al día revisa si la app publicó una versión nueva de este widget, para no tener que copiarlo otra vez.
+async function renovarme() {
+  try {
+    if (Date.now() - Number(leeK('revisado') || 0) < 432e5) return;
+    Keychain.set(K + 'revisado', String(Date.now()));
+    const r = new Request(DIRECCION + 'descargas/widget-iphone.js'); r.timeoutInterval = 10;
+    const t = await r.loadString();
+    if (r.response.statusCode !== 200 || t.length < 4000 || !t.includes("const K = 'nosotros.'") || !t.trim().endsWith('Script.complete();')) return;
+    const nuevo = t.replace('__DIRECCION__', DIRECCION), ruta = module.filename, m = /Mobile Documents|iCloud/.test(ruta) ? FileManager.iCloud() : FileManager.local();
+    if (!m.readString(ruta).includes(nuevo.trim())) m.writeString(ruta, nuevo);
+  } catch (e) { console.warn('Sin revisar versión: ' + e); }
 }
 async function armar(d, familia) {
   const w = new ListWidget(), T = { small: [170, 170], medium: [364, 170], large: [364, 382] }[familia] || [364, 382];
@@ -151,11 +182,11 @@ async function armar(d, familia) {
   w.setPadding(14, 16, 14, 14);
   if (familia === 'medium') {
     const f = w.addStack(), a = f.addStack(); a.layoutVertically(); marca(a, 28); a.addSpacer(); cuenta(a, d, 50); f.addSpacer();
-    const b = f.addStack(); b.layoutVertically(); b.size = new Size(150, 0); km(b, d); b.addSpacer(); await pelicula(b, d, 50); return w;
+    const b = f.addStack(); b.layoutVertically(); b.size = new Size(150, 0); km(b, d); b.addSpacer(); await peliculas(b, d, 44, 3); return w;
   }
   const c = w.addStack(); c.centerAlignContent(); marca(c, 44); c.addSpacer(); km(c, d, 17); w.addSpacer(); const e = cuenta(w, d, 76); w.addSpacer(12);
   for (const x of d.eventos.filter(x => x !== e && x.f >= hoy()).slice(0, 2)) { const f = w.addStack(); texto(f, x.t, 13, tinta, false); f.addSpacer(8); const n = faltan(x.f); texto(f, n === 0 ? 'hoy' : n === 1 ? 'mañana' : `en ${n} días`, 13, tinta); w.addSpacer(3); }
-  w.addSpacer(10); await pelicula(w, d, 48); return w;
+  w.addSpacer(10); await peliculas(w, d, 52, 5); return w;
 }
 function mensaje(t) { const w = new ListWidget(); w.backgroundColor = MARFIL; w.url = config.runsInWidget ? 'scriptable:///run/' + encodeURIComponent(Script.name()) : DIRECCION; texto(w, t, 14, NEGRO, true, 5); return w; }
 
@@ -167,4 +198,5 @@ else try {
   else w = await armar(await datos(), config.widgetFamily || 'large');
 } catch (e) { console.error(e); w = mensaje(leeK('renovar') ? 'No se pudo cargar. ' + e.message : 'Abre Scriptable y ejecuta «' + Script.name() + '» para volver a entrar.'); }
 if (config.runsInWidget) Script.setWidget(w); else await w.presentLarge();
+if (!DIRECCION.startsWith('__')) await renovarme();
 Script.complete();
