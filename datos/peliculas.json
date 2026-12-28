@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-27T23:56:46.703Z",
+ "actualizado": "2026-12-28T20:52:49.258Z",
  "fuentes": {
-  "CP": "2026-12-27",
-  "CC": "2026-12-27"
+  "CP": "2026-12-28",
+  "CC": "2026-12-28"
  },
  "pelis": [
   {
@@ -94,21 +94,6 @@
     "CP": "https://www.cineprox.com/detalle-pelicula/2241-werwulf"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2241.jpg"
-  },
-  {
-   "clave": "hijos-de-sangre-y-hueso",
-   "titulo": "Hijos de Sangre y Hueso",
-   "original": "Children of Blood and Bone",
-   "fecha": "2027-01-14",
-   "fechas": {
-    "CC": "2027-01-21",
-    "CP": "2027-01-14"
-   },
-   "urls": {
-    "CC": "https://www.cinecolombia.com/peliculas/children-of-blood-and-bone",
-    "CP": "https://www.cineprox.com/detalle-pelicula/2239-hijos-de-sangre-y-hueso"
-   },
-   "img": "https://storage.googleapis.com/pantallas-prod/2239.jpg"
   },
   {
    "clave": "la-bola-negra",
@@ -212,6 +197,34 @@
     "CP": "https://www.cineprox.com/detalle-pelicula/2359-elsinore"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2359.jpg"
+  },
+  {
+   "clave": "hijos-de-sangre-y-hueso",
+   "titulo": "Hijos de Sangre y Hueso",
+   "original": "Children of Blood and Bone",
+   "fecha": "2027-01-21",
+   "fechas": {
+    "CC": "2027-01-21",
+    "CP": "2027-01-21"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/children-of-blood-and-bone",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2239-hijos-de-sangre-y-hueso"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2239.jpg"
+  },
+  {
+   "clave": "look-back",
+   "titulo": "Look Back",
+   "original": "",
+   "fecha": "2027-01-21",
+   "fechas": {
+    "CP": "2027-01-21"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2430-look-back"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2430.jpg"
   },
   {
    "clave": "puedes-verlo-todo",
@@ -412,6 +425,19 @@
     "CP": "https://www.cineprox.com/detalle-pelicula/2410-el-sentido-de-la-vida"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2410.jpg"
+  },
+  {
+   "clave": "karoshi-codigo-de-honor",
+   "titulo": "Karoshi Código de Honor",
+   "original": "",
+   "fecha": "2027-02-04",
+   "fechas": {
+    "CP": "2027-02-04"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2429-karoshi-codigo-de-honor"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2429.jpg"
   },
   {
    "clave": "nunca-olvides-que-te-quiero",
@@ -788,13 +814,6 @@
   },
   {
    "cine": "CP",
-   "titulo": "HIJOS DE SANGRE Y HUESO",
-   "fecha": "2027-01-14",
-   "img": "https://storage.googleapis.com/pantallas-prod/2239.jpg",
-   "url": "https://www.cineprox.com/detalle-pelicula/2239-hijos-de-sangre-y-hueso"
-  },
-  {
-   "cine": "CP",
    "titulo": "RALLY",
    "fecha": "2027-01-14",
    "img": "https://storage.googleapis.com/pantallas-prod/2309.jpg",
@@ -820,6 +839,13 @@
    "fecha": "2027-01-14",
    "img": "https://storage.googleapis.com/pantallas-prod/2404.jpg",
    "url": "https://www.cineprox.com/detalle-pelicula/2404-mu-ki-ra"
+  },
+  {
+   "cine": "CP",
+   "titulo": "HIJOS DE SANGRE Y HUESO",
+   "fecha": "2027-01-21",
+   "img": "https://storage.googleapis.com/pantallas-prod/2239.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2239-hijos-de-sangre-y-hueso"
   },
   {
    "cine": "CP",
@@ -869,6 +895,13 @@
    "fecha": "2027-01-21",
    "img": "https://storage.googleapis.com/pantallas-prod/2427.jpg",
    "url": "https://www.cineprox.com/detalle-pelicula/2427-artificial"
+  },
+  {
+   "cine": "CP",
+   "titulo": "LOOK BACK",
+   "fecha": "2027-01-21",
+   "img": "https://storage.googleapis.com/pantallas-prod/2430.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2430-look-back"
   },
   {
    "cine": "CP",
@@ -953,6 +986,13 @@
    "fecha": "2027-02-04",
    "img": "https://storage.googleapis.com/pantallas-prod/2416.jpg",
    "url": "https://www.cineprox.com/detalle-pelicula/2416-daniel-y-el-horno-de-fuego"
+  },
+  {
+   "cine": "CP",
+   "titulo": "KAROSHI CÓDIGO DE HONOR",
+   "fecha": "2027-02-04",
+   "img": "https://storage.googleapis.com/pantallas-prod/2429.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2429-karoshi-codigo-de-honor"
   },
   {
    "cine": "CP",
