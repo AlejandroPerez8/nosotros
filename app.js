@@ -424,9 +424,10 @@ async function importar(archivo) {
   try {
     const d = JSON.parse(await archivo.text()); let n = 0;
     await Promise.all(['eventos', 'planes', 'membresias'].flatMap(col => (d[col] || []).map(x => D.guardar(col, x.id, { creado: Date.now() - n++, por: S.yo.uid, ...x }))));
-    decir(`${n} elementos cargados`);
-  } catch (e) { console.error(e); decir(e?.code === 'permission-denied' ? 'Firebase no dio permiso. Revisa las reglas y los UID.' : 'Ese archivo no se pudo leer.'); }
+    decir(`${n} elementos cargados`); return true;
+  } catch (e) { console.error(e); decir(e?.code === 'permission-denied' ? 'Firebase no dio permiso. Revisa las reglas y los UID.' : 'Esos datos no se pudieron leer.'); }
 }
+const pegar = () => formulario('Pegar datos', [['datos', 'Contenido del archivo', { area: true, required: true, rows: 6 }]], {}, d => importar({ text: async () => d.datos }));
 function exportar() {
   const limpio = JSON.stringify({ eventos: S.eventos, planes: S.planes, membresias: S.membresias }, null, 2), a = el('a', { href: URL.createObjectURL(new Blob([limpio], { type: 'application/json' })), download: `nosotros-${hoy()}.json` });
   document.body.append(a); a.click(); a.remove();
@@ -441,6 +442,6 @@ function ajustes() {
     bloque('Ubicación', el('p', {}, 'Solo se guarda tu última ubicación, y solo la ve tu pareja. Se actualiza al abrir la app y, si lo permites, desde el widget.'), comparte ? el('button', { clase: 'btn', onclick: dejarDeUbicar }, 'Dejar de compartir') : el('button', { clase: 'btn', onclick: () => ubicar(true) }, ico('pin', 18), 'Compartir mi ubicación')),
     bloque('Widget para iPhone', el('ol', {}, el('li', {}, 'Instala Scriptable desde la App Store (es gratis).'), el('li', {}, 'Copia el código con este botón.'), el('li', {}, 'En Scriptable toca +, pega el código, ponle nombre «Nosotros» y ejecútalo una vez para iniciar sesión.'), el('li', {}, 'En la pantalla de inicio agrega un widget de Scriptable, mantenlo presionado, elige «Editar widget» y en Script escoge «Nosotros».')), el('button', { clase: 'btn', onclick: copiarWidget }, ico('copiar', 18), 'Copiar código')),
     bloque('Widget para Android', el('ol', {}, el('li', {}, 'Descarga e instala la app del widget. Android pedirá permiso para instalar desde el navegador.'), el('li', {}, 'Ábrela, pega esta dirección e inicia sesión con tu misma cuenta.'), el('li', {}, 'Agrega el widget «Nosotros» a la pantalla principal.')), el('div', { clase: 'botones izq' }, el('a', { clase: 'btn', href: './descargas/nosotros-widget.apk', download: true }, ico('descargar', 18), 'Descargar'), el('button', { clase: 'btn', onclick: () => copiar(new URL('./', location.href).href.split(/[?#]/)[0], 'Dirección copiada') }, ico('copiar', 18), 'Copiar dirección'))),
-    bloque('Datos', el('p', {}, 'Carga el archivo de datos iniciales una vez, o guarda una copia de eventos, planes y membresías.'), entrada, el('div', { clase: 'botones izq' }, el('button', { clase: 'btn', onclick: () => entrada.click() }, ico('subir', 18), 'Cargar archivo'), el('button', { clase: 'btn', onclick: exportar }, ico('descargar', 18), 'Guardar copia'))),
+    bloque('Datos', el('p', {}, 'Carga el archivo de datos iniciales una vez, o guarda una copia de eventos, planes y membresías.'), entrada, el('div', { clase: 'botones izq' }, el('button', { clase: 'btn', onclick: () => entrada.click() }, ico('subir', 18), 'Cargar archivo'), el('button', { clase: 'btn', onclick: pegar }, ico('copiar', 18), 'Pegar datos'), el('button', { clase: 'btn', onclick: exportar }, ico('descargar', 18), 'Guardar copia'))),
     bloque('Tu cuenta', el('div', { clase: 'botones izq' }, el('button', { clase: 'btn', onclick: () => formulario('Tu nombre', [['nombre', 'Nombre', { required: true, maxlength: 20 }]], { nombre: S.usuarios.find(u => u.id === S.yo.uid)?.nombre }, d => intentar(() => D.guardar('usuarios', S.yo.uid, d), 'Guardado')) }, 'Cambiar nombre'), el('button', { clase: 'btn', onclick: () => D.salir() }, ico('salir', 18), 'Cerrar sesión')))];
 }
