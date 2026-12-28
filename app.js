@@ -1,5 +1,5 @@
 import { conectar } from './datos.js';
-import { ICONOS } from './iconos.js';
+import { ICONOS, MONOGRAMA } from './iconos.js';
 import * as c from './comun.js';
 
 // ---------- Utilidades ----------
@@ -22,12 +22,12 @@ const ico = (nombre, t = 22) => {
   s.innerHTML = ICONOS[nombre] || ''; // solo iconos propios
   return s;
 };
-const flor = clase => {
-  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  s.setAttribute('viewBox', '-100 -100 200 200'); s.setAttribute('class', clase); s.setAttribute('aria-hidden', 'true');
-  s.innerHTML = Array.from({ length: 10 }, (_, i) => `<ellipse class="${i % 2 ? 'p1' : 'p2'}" cx="0" cy="-58" rx="19" ry="40" transform="rotate(${i * 36})"/>`).join('') + '<circle class="centro" r="26"/>';
-  return s;
+const svg = (clase, caja, d, op = {}) => {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  for (const [k, v] of Object.entries({ viewBox: caja, class: clase, 'aria-hidden': 'true', ...op })) s.setAttribute(k, v);
+  p.setAttribute('d', d); s.append(p); return s;
 };
+const mono = () => svg('mono', '229 334 782 542', MONOGRAMA);
 const $ = s => document.querySelector(s);
 const hoy = () => c.hoyLocal();
 const fmt = (f, o) => new Intl.DateTimeFormat('es-CO', { timeZone: 'UTC', ...o }).format(new Date(f + 'T00:00:00Z'));
@@ -125,7 +125,7 @@ function pintarEntrada() {
   const correo = el('input', { type: 'email', name: 'email', autocomplete: 'username', required: true, id: 'correo' });
   const clave = el('input', { type: 'password', name: 'password', autocomplete: 'current-password', required: true, id: 'clave' });
   const boton = el('button', { clase: 'btn fuerte' }, 'Entrar');
-  $('#app').replaceChildren(el('main', { clase: 'entrada' }, flor('flor grande'), el('h1', {}, 'Nosotros'), el('p', {}, 'Un lugar para los dos.'),
+  $('#app').replaceChildren(el('main', { clase: 'entrada' }, mono(), el('h1', {}, 'Nosotros'), el('p', {}, 'Un lugar para los dos.'),
     el('form', { onsubmit: async e => {
       e.preventDefault(); boton.disabled = true; error.textContent = '';
       try { await D.entrar(correo.value.trim(), clave.value); } catch (x) {
@@ -189,8 +189,9 @@ function inicio() {
   const lista = agendaDe(), propios = lista.filter(o => !['feriado', 'especial', 'membresia'].includes(o.tipo)), sig = propios[0], foto = fotoDelMomento();
   const n = sig ? c.diasEntre(hoy(), sig.fecha) : 0;
   const heroe = el('section', { clase: 'heroe' + (foto ? ' confoto' : '') });
-  if (foto) { const i = imagen(foto.mini, { clase: 'fondo', loading: 'eager' }); heroe.append(i); grande(foto.id).then(g => { if (g && i.isConnected) i.src = g; }); } else heroe.append(flor('flor fondo'));
-  heroe.append(el('div', { clase: 'arriba' }, el('span', {}, 'Nosotros'), el('div', { clase: 'acc' }, botonIcono('llave', 'Membresías', () => ir('membresias'), 'vidrio'), botonIcono('ajustes', 'Ajustes', () => ir('ajustes'), 'vidrio'))));
+  if (foto) { const i = imagen(foto.mini, { clase: 'fondo', loading: 'eager' }); heroe.append(i); grande(foto.id).then(g => { if (g && i.isConnected) i.src = g; }); } 
+  heroe.append(el('div', { clase: 'arriba' }, foto ? mono() : el('span', {}, 'Nosotros'), el('div', { clase: 'acc' }, botonIcono('llave', 'Membresías', () => ir('membresias'), 'vidrio'), botonIcono('ajustes', 'Ajustes', () => ir('ajustes'), 'vidrio'))));
+  if (!foto) heroe.append(mono());
   heroe.append(sig ? el('button', { clase: 'cuenta', onclick: () => { const e = S.eventos.find(x => x.id === sig.id); if (e) dlgEvento(e); } },
     n > 0 ? el('span', { clase: 'num' }, String(n)) : null,
     n > 0 ? el('span', { clase: 'dias' }, n === 1 ? 'día para' : 'días para') : el('span', { clase: 'num hoy' }, n === 0 ? 'Hoy' : 'Ahora'),
@@ -231,7 +232,7 @@ function distancia() {
   const punto = (uid, on) => el('span', { clase: 'persona' + (on ? '' : ' off') }, (nombre(uid) || '?')[0].toUpperCase());
   const boton = el('button', { clase: 'btn chico', disabled: ubicando, onclick: () => ubicar(true) }, ico(a ? 'refrescar' : 'pin', 18), ubicando ? 'Buscando…' : a ? 'Actualizar' : 'Compartir la mía');
   return el('section', { clase: 'distancia' },
-    el('div', { clase: 'tramo' + (km != null && km < 0.15 ? ' juntos' : '') }, punto(S.yo.uid, a), el('span', { clase: 'linea' }, el('strong', {}, km != null ? c.textoDistancia(km) : 'Sin distancia aún')), punto(otro?.id, b)),
+    el('div', { clase: 'tramo' + (km != null && km < 0.15 ? ' juntos' : '') }, punto(S.yo.uid, a), el('span', { clase: 'linea' }, el('strong', {}, km != null ? c.textoDistancia(km) : 'Sin distancia aún'), svg('trazo', '0 0 300 40', 'M0 30C52 2 112 -2 166 16C216 33 256 36 300 12C258 42 212 42 162 25C110 7 54 8 0 30Z', { preserveAspectRatio: 'none' })), punto(otro?.id, b)),
     el('div', { clase: 'pie' }, el('small', {}, km != null ? `${nombre(b.id)}: ${hace(b.cuando)}. Tú: ${hace(a.cuando)}.` : a ? `Falta que ${otro ? nombre(otro.id) : 'tu pareja'} comparta su ubicación.` : b ? `${nombre(b.id)} ya comparte la suya.` : 'Cada uno decide si comparte su ubicación.'), boton));
 }
 
@@ -287,7 +288,7 @@ function fotos() {
   const entrada = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: e => subir([...e.target.files]) });
   return [cabeza('Fotos', botonIcono('mas', 'Agregar fotos', () => entrada.click())), entrada,
     S.fotos.length ? el('section', { clase: 'galeria' }, S.fotos.map(f => el('button', { 'aria-label': f.texto || 'Abrir foto', onclick: () => dlgFoto(f) }, imagen(f.mini, { alt: f.texto || '' }), f.enWidget && el('span', { clase: 'enw', title: 'Sale en el widget' }, ico('celular', 16)))))
-      : el('section', { clase: 'invita' }, flor('flor'), el('h2', {}, 'La primera foto de ustedes'), el('p', {}, 'Las que agreguen aquí las ven los dos y rotan en el widget.'), el('button', { clase: 'btn fuerte', onclick: () => entrada.click() }, ico('subir', 18), 'Elegir fotos'))];
+      : el('section', { clase: 'invita' }, mono(), el('h2', {}, 'La primera foto de ustedes'), el('p', {}, 'Las que agreguen aquí las ven los dos y rotan en el widget.'), el('button', { clase: 'btn fuerte', onclick: () => entrada.click() }, ico('subir', 18), 'Elegir fotos'))];
 }
 async function reducir(archivo, lado, max, q = 0.82) {
   const b = await createImageBitmap(archivo, { imageOrientation: 'from-image' }).catch(() => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(archivo); }));
@@ -441,7 +442,7 @@ function ajustes() {
     bloque('Recordatorios', el('p', {}, permiso === 'granted' ? 'Este celular tiene el permiso de notificaciones. Si no llegan, vuelve a activarlos.' : 'Actívenlos en cada celular. Llegan a partir de las 8 de la mañana.'), el('button', { clase: 'btn' + (permiso === 'granted' ? '' : ' fuerte'), onclick: activarAvisos }, ico('campana', 18), permiso === 'granted' ? 'Activar de nuevo' : 'Activar en este celular')),
     bloque('Ubicación', el('p', {}, 'Solo se guarda tu última ubicación, y solo la ve tu pareja. Se actualiza al abrir la app y, si lo permites, desde el widget.'), comparte ? el('button', { clase: 'btn', onclick: dejarDeUbicar }, 'Dejar de compartir') : el('button', { clase: 'btn', onclick: () => ubicar(true) }, ico('pin', 18), 'Compartir mi ubicación')),
     bloque('Widget para iPhone', el('ol', {}, el('li', {}, 'Instala Scriptable desde la App Store (es gratis).'), el('li', {}, 'Copia el código con este botón.'), el('li', {}, 'En Scriptable toca +, pega el código, ponle nombre «Nosotros» y ejecútalo una vez para iniciar sesión.'), el('li', {}, 'En la pantalla de inicio agrega un widget de Scriptable, mantenlo presionado, elige «Editar widget» y en Script escoge «Nosotros».')), el('button', { clase: 'btn', onclick: copiarWidget }, ico('copiar', 18), 'Copiar código')),
-    bloque('Widget para Android', el('ol', {}, el('li', {}, 'Descarga e instala la app del widget. Android pedirá permiso para instalar desde el navegador.'), el('li', {}, 'Ábrela, pega esta dirección e inicia sesión con tu misma cuenta.'), el('li', {}, 'Agrega el widget «Nosotros» a la pantalla principal.')), el('div', { clase: 'botones izq' }, el('a', { clase: 'btn', href: './descargas/nosotros-widget.apk', download: true }, ico('descargar', 18), 'Descargar'), el('button', { clase: 'btn', onclick: () => copiar(new URL('./', location.href).href.split(/[?#]/)[0], 'Dirección copiada') }, ico('copiar', 18), 'Copiar dirección'))),
+    bloque('Widget para Android', el('ol', {}, el('li', {}, 'Descarga e instala la app del widget. Android pedirá permiso para instalar desde el navegador.'), el('li', {}, 'Ábrela e inicia sesión con tu misma cuenta. La dirección ya viene escrita.'), el('li', {}, 'Agrega el widget «Nosotros» a la pantalla principal.')), el('div', { clase: 'botones izq' }, el('a', { clase: 'btn', href: './descargas/nosotros-widget.apk', download: true }, ico('descargar', 18), 'Descargar'), el('button', { clase: 'btn', onclick: () => copiar(new URL('./', location.href).href.split(/[?#]/)[0], 'Dirección copiada') }, ico('copiar', 18), 'Copiar dirección'))),
     bloque('Datos', el('p', {}, 'Carga el archivo de datos iniciales una vez, o guarda una copia de eventos, planes y membresías.'), entrada, el('div', { clase: 'botones izq' }, el('button', { clase: 'btn', onclick: () => entrada.click() }, ico('subir', 18), 'Cargar archivo'), el('button', { clase: 'btn', onclick: pegar }, ico('copiar', 18), 'Pegar datos'), el('button', { clase: 'btn', onclick: exportar }, ico('descargar', 18), 'Guardar copia'))),
     bloque('Tu cuenta', el('div', { clase: 'botones izq' }, el('button', { clase: 'btn', onclick: () => formulario('Tu nombre', [['nombre', 'Nombre', { required: true, maxlength: 20 }]], { nombre: S.usuarios.find(u => u.id === S.yo.uid)?.nombre }, d => intentar(() => D.guardar('usuarios', S.yo.uid, d), 'Guardado')) }, 'Cambiar nombre'), el('button', { clase: 'btn', onclick: () => D.salir() }, ico('salir', 18), 'Cerrar sesión')))];
 }

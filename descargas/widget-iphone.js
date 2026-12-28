@@ -2,7 +2,8 @@
 // La primera vez, ejecútalo dentro de Scriptable para iniciar sesión.
 const DIRECCION = '__DIRECCION__';
 const K = 'nosotros.';
-const VINO = new Color('#7A1640'), SOL = new Color('#FFC531'), BLANCO = Color.white(), SUAVE = new Color('#FFE1E9');
+const NEGRO = new Color('#14130F'), MARFIL = new Color('#FBFAF6');
+let tinta = NEGRO, suave = new Color('#69655B'); // tinta sobre marfil; con una foto detrás, al revés
 const fm = FileManager.local(), carpeta = fm.joinPath(fm.cacheDirectory(), 'nosotros');
 if (!fm.fileExists(carpeta)) fm.createDirectory(carpeta);
 const leeK = k => Keychain.contains(K + k) ? Keychain.get(K + k) : '';
@@ -52,7 +53,7 @@ async function datos() {
     d.lugares = (ubi.documents || []).map(x => ({ uid: x.name.split('/').pop(), lat: num(x.fields.lat), lng: num(x.fields.lng), cuando: num(x.fields.cuando) }));
     const yo = d.lugares.find(x => x.uid === uid);
     if (yo && Date.now() - yo.cuando > 10 * 6e4) await ubicarme(base, cab, uid, yo); // solo si ya la compartes en la app
-    d.foto = await foto(base, cab, d.fotos || []);
+    d.foto = await foto(base, cab, d.fotos || []); await monograma();
     d.cuando = Date.now(); fm.writeString(ruta, JSON.stringify(d));
     return d;
   } catch (e) {
@@ -81,6 +82,12 @@ async function foto(base, cab, ids) {
   return id;
 }
 
+const rutaMono = fm.joinPath(carpeta, 'monograma.png');
+async function monograma() {
+  if (fm.fileExists(rutaMono)) return;
+  try { const r = new Request(DIRECCION + 'iconos/monograma.png'); r.timeoutInterval = 10; fm.writeImage(rutaMono, await r.loadImage()); } catch (e) { console.warn('Sin monograma: ' + e); }
+}
+
 // ---- Cálculos ----
 const p2 = n => String(n).padStart(2, '0'), hoy = () => { const d = new Date(); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
 const utc = f => Date.UTC(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8, 10)), faltan = f => Math.round((utc(f) - utc(hoy())) / 864e5);
@@ -98,38 +105,44 @@ function distancia(d) {
 // ---- Dibujo ----
 function fondo(id, w, h) {
   const c = new DrawContext(); c.size = new Size(w, h); c.opaque = true; c.respectScreenScale = true;
-  c.setFillColor(VINO); c.fillRect(new Rect(0, 0, w, h));
+  c.setFillColor(MARFIL); c.fillRect(new Rect(0, 0, w, h));
   const f = id && fm.joinPath(carpeta, id + '.jpg');
   if (f && fm.fileExists(f)) {
+    tinta = MARFIL; suave = new Color('#DDD8CA');
     const i = Image.fromFile(f), k = Math.max(w / i.size.width, h / i.size.height), W = i.size.width * k, H = i.size.height * k;
     c.drawImageInRect(i, new Rect((w - W) / 2, (h - H) * 0.35, W, H));
-    for (let n = 0; n < 40; n++) { c.setFillColor(new Color('#2B0F1C', 0.18 + 0.6 * (n / 39) ** 1.4)); c.fillRect(new Rect(0, h * n / 40, w, h / 40 + 0.6)); }
+    for (let n = 0; n < 40; n++) { c.setFillColor(new Color('#0A0A08', 0.18 + 0.6 * (n / 39) ** 1.4)); c.fillRect(new Rect(0, h * n / 40, w, h / 40 + 0.6)); }
   }
   return c.getImage();
 }
 function texto(s, t, tam, color, fuerte = true, lineas = 1) {
-  const x = s.addText(t); x.font = fuerte ? Font.boldRoundedSystemFont(tam) : Font.mediumSystemFont(tam); x.textColor = color; x.lineLimit = lineas; x.minimumScaleFactor = 0.6; return x;
+  const x = s.addText(t); x.font = fuerte ? Font.semiboldSystemFont(tam) : Font.regularSystemFont(tam); x.textColor = color; x.lineLimit = lineas; x.minimumScaleFactor = 0.6; return x;
+}
+const bodoni = (s, t, tam, lineas = 1) => { const x = texto(s, t, tam, tinta, true, lineas); x.font = new Font('BodoniSvtyTwoITCTT-Bold', tam); return x; };
+function marca(s, alto) {
+  if (!fm.fileExists(rutaMono)) return;
+  const i = s.addImage(Image.fromFile(rutaMono)); i.imageSize = new Size(alto * 1.443, alto); i.tintColor = tinta;
 }
 function cuenta(s, d, grande) {
   const e = d.eventos.find(x => (x.u || x.f) >= hoy());
-  if (!e) { texto(s, '¿Qué sigue?', 20, BLANCO, true, 2); return e; }
+  if (!e) { bodoni(s, '¿Qué sigue?', 21, 2); return e; }
   const n = faltan(e.f), fila = s.addStack(); fila.bottomAlignContent(); fila.spacing = 5;
-  texto(fila, n > 0 ? String(n) : n === 0 ? 'Hoy' : 'Ahora', n > 0 ? grande : grande * 0.72, n > 0 ? BLANCO : SOL);
-  if (n > 0) texto(fila, n === 1 ? 'día' : 'días', 15, SUAVE);
-  texto(s, e.t, 15, BLANCO, true, 2); texto(s, corta(e.f), 12, SUAVE, false);
+  bodoni(fila, n > 0 ? String(n) : n === 0 ? 'Hoy' : 'Ahora', n > 0 ? grande : grande * 0.72);
+  if (n > 0) texto(fila, n === 1 ? 'día' : 'días', 15, suave, false);
+  bodoni(s, e.t, 17, 2); texto(s, corta(e.f), 12, suave, false);
   return e;
 }
 function km(s, d, tam = 15) {
   const x = distancia(d), f = s.addStack(); f.centerAlignContent(); f.spacing = 4;
-  const i = f.addImage(SFSymbol.named('location.fill').image); i.imageSize = new Size(12, 12); i.tintColor = SOL;
-  texto(f, x ? x.t : 'Sin distancia', tam, BLANCO); if (x && x.t !== 'Juntos' && x.hace !== 'ahora') texto(f, x.hace, 11, SUAVE, false);
+  const i = f.addImage(SFSymbol.named('location.fill').image); i.imageSize = new Size(12, 12); i.tintColor = tinta;
+  texto(f, x ? x.t : 'Sin distancia', tam, tinta); if (x && x.t !== 'Juntos' && x.hace !== 'ahora') texto(f, x.hace, 11, suave, false);
 }
 async function pelicula(s, d, ancho) {
   const p = (d.pelis || []).find(x => x.f >= hoy()); if (!p) return;
   const f = s.addStack(); f.spacing = 8; f.centerAlignContent();
-  if (/^https:/.test(p.i || '')) try { const r = new Request(p.i); r.timeoutInterval = 8; const i = f.addImage(await r.loadImage()); i.imageSize = new Size(ancho, ancho * 1.5); i.cornerRadius = 6; i.applyFillingContentMode(); } catch (e) { /* sin afiche */ }
+  if (/^https:/.test(p.i || '')) try { const r = new Request(p.i); r.timeoutInterval = 8; const i = f.addImage(await r.loadImage()); i.imageSize = new Size(ancho, ancho * 1.5); i.cornerRadius = 3; i.applyFillingContentMode(); } catch (e) { /* sin afiche */ }
   const v = f.addStack(); v.layoutVertically(); const n = faltan(p.f);
-  texto(v, n === 0 ? 'Hoy en cine' : n === 1 ? 'Mañana en cine' : `En cine en ${n} días`, 11, SOL); texto(v, p.t, 14, BLANCO, true, 3);
+  texto(v, n === 0 ? 'Hoy en cine' : n === 1 ? 'Mañana en cine' : `En cine en ${n} días`, 11, suave); texto(v, p.t, 14, tinta, true, 3);
 }
 async function armar(d, familia) {
   const w = new ListWidget(), T = { small: [170, 170], medium: [364, 170], large: [364, 382] }[familia] || [364, 382];
@@ -137,14 +150,14 @@ async function armar(d, familia) {
   if (familia === 'small') { w.setPadding(12, 13, 12, 12); km(w, d, 13); w.addSpacer(); cuenta(w, d, 44); return w; }
   w.setPadding(14, 16, 14, 14);
   if (familia === 'medium') {
-    const f = w.addStack(), a = f.addStack(); a.layoutVertically(); a.addSpacer(); cuenta(a, d, 56); f.addSpacer();
+    const f = w.addStack(), a = f.addStack(); a.layoutVertically(); marca(a, 28); a.addSpacer(); cuenta(a, d, 50); f.addSpacer();
     const b = f.addStack(); b.layoutVertically(); b.size = new Size(150, 0); km(b, d); b.addSpacer(); await pelicula(b, d, 50); return w;
   }
-  km(w, d, 17); w.addSpacer(); const e = cuenta(w, d, 76); w.addSpacer(12);
-  for (const x of d.eventos.filter(x => x !== e && x.f >= hoy()).slice(0, 2)) { const f = w.addStack(); texto(f, x.t, 13, BLANCO, false); f.addSpacer(8); const n = faltan(x.f); texto(f, n === 0 ? 'hoy' : n === 1 ? 'mañana' : `en ${n} días`, 13, SOL); w.addSpacer(3); }
+  const c = w.addStack(); c.centerAlignContent(); marca(c, 44); c.addSpacer(); km(c, d, 17); w.addSpacer(); const e = cuenta(w, d, 76); w.addSpacer(12);
+  for (const x of d.eventos.filter(x => x !== e && x.f >= hoy()).slice(0, 2)) { const f = w.addStack(); texto(f, x.t, 13, tinta, false); f.addSpacer(8); const n = faltan(x.f); texto(f, n === 0 ? 'hoy' : n === 1 ? 'mañana' : `en ${n} días`, 13, tinta); w.addSpacer(3); }
   w.addSpacer(10); await pelicula(w, d, 48); return w;
 }
-function mensaje(t) { const w = new ListWidget(); w.backgroundColor = VINO; w.url = config.runsInWidget ? 'scriptable:///run/' + encodeURIComponent(Script.name()) : DIRECCION; texto(w, t, 14, BLANCO, true, 5); return w; }
+function mensaje(t) { const w = new ListWidget(); w.backgroundColor = MARFIL; w.url = config.runsInWidget ? 'scriptable:///run/' + encodeURIComponent(Script.name()) : DIRECCION; texto(w, t, 14, NEGRO, true, 5); return w; }
 
 let w;
 if (DIRECCION.startsWith('__')) w = mensaje('Copia este código desde Ajustes en la app Nosotros.');
