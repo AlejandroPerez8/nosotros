@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-28T20:52:49.258Z",
+ "actualizado": "2026-12-29T18:08:09.594Z",
  "fuentes": {
-  "CP": "2026-12-28",
-  "CC": "2026-12-28"
+  "CP": "2026-12-29",
+  "CC": "2026-12-29"
  },
  "pelis": [
   {
@@ -229,12 +229,14 @@
   {
    "clave": "puedes-verlo-todo",
    "titulo": "Puedes Verlo Todo",
-   "original": "",
+   "original": "You Can See Everything",
    "fecha": "2027-01-21",
    "fechas": {
+    "CC": "2027-01-21",
     "CP": "2027-01-21"
    },
    "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/you-can-see-everything",
     "CP": "https://www.cineprox.com/detalle-pelicula/2422-puedes-verlo-todo"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2422.jpg"
@@ -451,6 +453,19 @@
     "CP": "https://www.cineprox.com/detalle-pelicula/2329-nunca-olvides-que-te-quiero"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2329.jpg"
+  },
+  {
+   "clave": "popeye-el-asesino",
+   "titulo": "Popeye: El Asesino",
+   "original": "",
+   "fecha": "2027-02-04",
+   "fechas": {
+    "CP": "2027-02-04"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2431-popeye-el-asesino"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2431.jpg"
   },
   {
    "clave": "sanguine",
@@ -996,6 +1011,13 @@
   },
   {
    "cine": "CP",
+   "titulo": "POPEYE: EL ASESINO",
+   "fecha": "2027-02-04",
+   "img": "https://storage.googleapis.com/pantallas-prod/2431.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2431-popeye-el-asesino"
+  },
+  {
+   "cine": "CP",
    "titulo": "NARNIA: EL SOBRINO DEL MAGO",
    "fecha": "2027-02-11",
    "img": "https://storage.googleapis.com/pantallas-prod/2386.jpg",
@@ -1244,6 +1266,14 @@
    "fecha": "2027-01-21",
    "img": "https://film-cdn.moviexchange.com/api/cdn/release/b878e9a1-9625-4867-aa57-71a0185a2fbe/media/Poster?width=420",
    "url": "https://www.cinecolombia.com/peliculas/the-debut"
+  },
+  {
+   "cine": "CC",
+   "titulo": "Puedes Verlo Todo",
+   "original": "You Can See Everything",
+   "fecha": "2027-01-21",
+   "img": "https://film-cdn.moviexchange.com/api/cdn/release/81d2bd1d-eb8e-43bc-994d-d2b215de4238/media/Poster?width=420",
+   "url": "https://www.cinecolombia.com/peliculas/you-can-see-everything"
   },
   {
    "cine": "CC",
