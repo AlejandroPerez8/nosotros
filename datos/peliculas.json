@@ -1,40 +1,10 @@
 {
- "actualizado": "2026-12-29T18:08:09.594Z",
+ "actualizado": "2026-12-30T17:44:52.371Z",
  "fuentes": {
-  "CP": "2026-12-29",
-  "CC": "2026-12-29"
+  "CP": "2026-12-30",
+  "CC": "2026-12-30"
  },
  "pelis": [
-  {
-   "clave": "cobarde",
-   "titulo": "Cobarde",
-   "original": "Coward",
-   "fecha": "2027-01-01",
-   "fechas": {
-    "CC": "2027-01-01",
-    "CP": "2027-01-01"
-   },
-   "urls": {
-    "CC": "https://www.cinecolombia.com/peliculas/coward",
-    "CP": "https://www.cineprox.com/detalle-pelicula/2375-cobarde"
-   },
-   "img": "https://storage.googleapis.com/pantallas-prod/2375.jpg"
-  },
-  {
-   "clave": "maestros-del-crimen",
-   "titulo": "Maestros del Crimen",
-   "original": "A Talent For Murder",
-   "fecha": "2027-01-01",
-   "fechas": {
-    "CC": "2027-01-01",
-    "CP": "2027-01-01"
-   },
-   "urls": {
-    "CC": "https://www.cinecolombia.com/peliculas/a-talent-for-murder",
-    "CP": "https://www.cineprox.com/detalle-pelicula/2399-maestros-del-crimen"
-   },
-   "img": "https://storage.googleapis.com/pantallas-prod/2399.jpg"
-  },
   {
    "clave": "angry-birds-3",
    "titulo": "Angry Birds 3",
@@ -101,14 +71,12 @@
    "original": "",
    "fecha": "2027-01-14",
    "fechas": {
-    "CC": "2027-01-14",
-    "CP": "2027-01-14"
+    "CC": "2027-01-14"
    },
    "urls": {
-    "CC": "https://www.cinecolombia.com/peliculas/la-bola-negra",
-    "CP": "https://www.cineprox.com/detalle-pelicula/2362-la-bola-negra"
+    "CC": "https://www.cinecolombia.com/peliculas/la-bola-negra"
    },
-   "img": "https://storage.googleapis.com/pantallas-prod/2362.jpg"
+   "img": ""
   },
   {
    "clave": "mu-ki-ra",
@@ -152,21 +120,6 @@
     "CP": "https://www.cineprox.com/detalle-pelicula/2403-the-beekeeper-2"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2403.jpg"
-  },
-  {
-   "clave": "artificial",
-   "titulo": "Artificial",
-   "original": "",
-   "fecha": "2027-01-21",
-   "fechas": {
-    "CC": "2027-01-21",
-    "CP": "2027-01-21"
-   },
-   "urls": {
-    "CC": "https://www.cinecolombia.com/peliculas/artificial",
-    "CP": "https://www.cineprox.com/detalle-pelicula/2427-artificial"
-   },
-   "img": "https://storage.googleapis.com/pantallas-prod/2427.jpg"
   },
   {
    "clave": "el-gran-debut",
@@ -573,21 +526,6 @@
    "img": "https://storage.googleapis.com/pantallas-prod/2319.jpg"
   },
   {
-   "clave": "cocomelon",
-   "titulo": "CoComelon: La Película",
-   "original": "CoComelon: The Movie",
-   "fecha": "2027-02-25",
-   "fechas": {
-    "CC": "2027-03-25",
-    "CP": "2027-02-25"
-   },
-   "urls": {
-    "CC": "https://www.cinecolombia.com/peliculas/cocomelon-the-movie",
-    "CP": "https://www.cineprox.com/detalle-pelicula/2267-cocomelon-la-pelicula"
-   },
-   "img": "https://storage.googleapis.com/pantallas-prod/2267.jpg"
-  },
-  {
    "clave": "k-pop-el-sueno-comienza",
    "titulo": "K-Pop: El Sueño Comienza",
    "original": "K-Pop: The Debut",
@@ -674,6 +612,21 @@
     "CP": "https://www.cineprox.com/detalle-pelicula/2407-sonic-4-la-pelicula"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2407.jpg"
+  },
+  {
+   "clave": "cocomelon",
+   "titulo": "CoComelon: La Película",
+   "original": "CoComelon: The Movie",
+   "fecha": "2027-03-25",
+   "fechas": {
+    "CC": "2027-03-25",
+    "CP": "2027-03-25"
+   },
+   "urls": {
+    "CC": "https://www.cinecolombia.com/peliculas/cocomelon-the-movie",
+    "CP": "https://www.cineprox.com/detalle-pelicula/2267-cocomelon-la-pelicula"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2267.jpg"
   },
   {
    "clave": "godzilla-y-kong-supernova",
@@ -787,20 +740,6 @@
  "crudas": [
   {
    "cine": "CP",
-   "titulo": "COBARDE",
-   "fecha": "2027-01-01",
-   "img": "https://storage.googleapis.com/pantallas-prod/2375.jpg",
-   "url": "https://www.cineprox.com/detalle-pelicula/2375-cobarde"
-  },
-  {
-   "cine": "CP",
-   "titulo": "MAESTROS DEL CRIMEN",
-   "fecha": "2027-01-01",
-   "img": "https://storage.googleapis.com/pantallas-prod/2399.jpg",
-   "url": "https://www.cineprox.com/detalle-pelicula/2399-maestros-del-crimen"
-  },
-  {
-   "cine": "CP",
    "titulo": "ANGRY BIRDS 3 LA PELÍCULA",
    "fecha": "2027-01-07",
    "img": "https://storage.googleapis.com/pantallas-prod/2198.jpg",
@@ -833,13 +772,6 @@
    "fecha": "2027-01-14",
    "img": "https://storage.googleapis.com/pantallas-prod/2309.jpg",
    "url": "https://www.cineprox.com/detalle-pelicula/2309-rally"
-  },
-  {
-   "cine": "CP",
-   "titulo": "LA BOLA NEGRA",
-   "fecha": "2027-01-14",
-   "img": "https://storage.googleapis.com/pantallas-prod/2362.jpg",
-   "url": "https://www.cineprox.com/detalle-pelicula/2362-la-bola-negra"
   },
   {
    "cine": "CP",
@@ -903,13 +835,6 @@
    "fecha": "2027-01-21",
    "img": "https://storage.googleapis.com/pantallas-prod/2423.jpg",
    "url": "https://www.cineprox.com/detalle-pelicula/2423-rio-nadie-escuchara-tus-gritos"
-  },
-  {
-   "cine": "CP",
-   "titulo": "ARTIFICIAL",
-   "fecha": "2027-01-21",
-   "img": "https://storage.googleapis.com/pantallas-prod/2427.jpg",
-   "url": "https://www.cineprox.com/detalle-pelicula/2427-artificial"
   },
   {
    "cine": "CP",
@@ -1053,13 +978,6 @@
   },
   {
    "cine": "CP",
-   "titulo": "COCOMELON: LA PELÍCULA",
-   "fecha": "2027-02-25",
-   "img": "https://storage.googleapis.com/pantallas-prod/2267.jpg",
-   "url": "https://www.cineprox.com/detalle-pelicula/2267-cocomelon-la-pelicula"
-  },
-  {
-   "cine": "CP",
    "titulo": "BUFFALO KIDS",
    "fecha": "2027-02-25",
    "img": "https://storage.googleapis.com/pantallas-prod/2319.jpg",
@@ -1106,6 +1024,13 @@
    "fecha": "2027-03-18",
    "img": "https://storage.googleapis.com/pantallas-prod/2424.jpg",
    "url": "https://www.cineprox.com/detalle-pelicula/2424-el-ruisenor"
+  },
+  {
+   "cine": "CP",
+   "titulo": "COCOMELON: LA PELÍCULA",
+   "fecha": "2027-03-25",
+   "img": "https://storage.googleapis.com/pantallas-prod/2267.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2267-cocomelon-la-pelicula"
   },
   {
    "cine": "CP",
@@ -1165,22 +1090,6 @@
   },
   {
    "cine": "CC",
-   "titulo": "Maestros del Crimen",
-   "original": "A Talent For Murder",
-   "fecha": "2027-01-01",
-   "img": "https://film-cdn.moviexchange.com/api/cdn/release/51558f8b-c431-4876-91f3-bf0d140d0c52/media/Poster?width=420",
-   "url": "https://www.cinecolombia.com/peliculas/a-talent-for-murder"
-  },
-  {
-   "cine": "CC",
-   "titulo": "Cobarde",
-   "original": "Coward",
-   "fecha": "2027-01-01",
-   "img": "https://film-cdn.moviexchange.com/api/cdn/release/50ef1013-16cf-4ee4-936c-83a957aaa16c/media/Poster?width=420",
-   "url": "https://www.cinecolombia.com/peliculas/coward"
-  },
-  {
-   "cine": "CC",
    "titulo": "Angry Birds 3",
    "original": "Angry Birds 3",
    "fecha": "2027-01-07",
@@ -1226,14 +1135,6 @@
    "fecha": "2027-01-14",
    "img": "https://film-cdn.moviexchange.com/api/cdn/release/94dcce64-bef0-48f9-bf0e-e1bd90a8d7ce/media/Poster?width=420",
    "url": "https://www.cinecolombia.com/peliculas/mu-ki-ra"
-  },
-  {
-   "cine": "CC",
-   "titulo": "Artificial",
-   "original": "Artificial",
-   "fecha": "2027-01-21",
-   "img": "https://film-cdn.moviexchange.com/api/cdn/release/02c0c4fc-8044-4b62-99a7-a76cffc3a21a/media/Poster?width=420",
-   "url": "https://www.cinecolombia.com/peliculas/artificial"
   },
   {
    "cine": "CC",
