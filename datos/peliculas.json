@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-30T17:44:52.371Z",
+ "actualizado": "2026-12-31T17:57:18.745Z",
  "fuentes": {
-  "CP": "2026-12-30",
-  "CC": "2026-12-30"
+  "CP": "2026-12-31",
+  "CC": "2026-12-31"
  },
  "pelis": [
   {
@@ -19,6 +19,19 @@
     "CP": "https://www.cineprox.com/detalle-pelicula/2198-angry-birds-3-la-pelicula"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2198.jpg"
+  },
+  {
+   "clave": "king",
+   "titulo": "King",
+   "original": "",
+   "fecha": "2027-01-07",
+   "fechas": {
+    "CP": "2027-01-07"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2433-king"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2433.jpg"
   },
   {
    "clave": "la-bestia-bajo-fuego",
@@ -41,11 +54,9 @@
    "original": "",
    "fecha": "2027-01-07",
    "fechas": {
-    "CC": "2027-01-07",
     "CP": "2027-01-07"
    },
    "urls": {
-    "CC": "https://www.cinecolombia.com/peliculas/la-escapadita-de-mama",
     "CP": "https://www.cineprox.com/detalle-pelicula/2397-la-escapadita-de-mama"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2397.jpg"
@@ -107,6 +118,19 @@
     "CP": "https://www.cineprox.com/detalle-pelicula/2309-rally"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2309.jpg"
+  },
+  {
+   "clave": "ratoncitos-en-apuros",
+   "titulo": "Ratoncitos en Apuros",
+   "original": "",
+   "fecha": "2027-01-14",
+   "fechas": {
+    "CP": "2027-01-14"
+   },
+   "urls": {
+    "CP": "https://www.cineprox.com/detalle-pelicula/2432-ratoncitos-en-apuros"
+   },
+   "img": "https://storage.googleapis.com/pantallas-prod/2432.jpg"
   },
   {
    "clave": "the-beekeeper-2",
@@ -768,6 +792,13 @@
   },
   {
    "cine": "CP",
+   "titulo": "KING",
+   "fecha": "2027-01-07",
+   "img": "https://storage.googleapis.com/pantallas-prod/2433.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2433-king"
+  },
+  {
+   "cine": "CP",
    "titulo": "RALLY",
    "fecha": "2027-01-14",
    "img": "https://storage.googleapis.com/pantallas-prod/2309.jpg",
@@ -786,6 +817,13 @@
    "fecha": "2027-01-14",
    "img": "https://storage.googleapis.com/pantallas-prod/2404.jpg",
    "url": "https://www.cineprox.com/detalle-pelicula/2404-mu-ki-ra"
+  },
+  {
+   "cine": "CP",
+   "titulo": "RATONCITOS EN APUROS",
+   "fecha": "2027-01-14",
+   "img": "https://storage.googleapis.com/pantallas-prod/2432.jpg",
+   "url": "https://www.cineprox.com/detalle-pelicula/2432-ratoncitos-en-apuros"
   },
   {
    "cine": "CP",
@@ -1095,14 +1133,6 @@
    "fecha": "2027-01-07",
    "img": "https://film-cdn.moviexchange.com/api/cdn/release/01e077b9-69b0-4454-bd4b-2a24ecd5173c/media/Poster?width=420",
    "url": "https://www.cinecolombia.com/peliculas/angry-birds-3"
-  },
-  {
-   "cine": "CC",
-   "titulo": "La Escapadita de Mamá",
-   "original": "La Escapadita de Mamá",
-   "fecha": "2027-01-07",
-   "img": "https://film-cdn.moviexchange.com/api/cdn/release/fe38ae06-a483-430e-af29-0f75728ebe2d/media/Poster?width=420",
-   "url": "https://www.cinecolombia.com/peliculas/la-escapadita-de-mama"
   },
   {
    "cine": "CC",
