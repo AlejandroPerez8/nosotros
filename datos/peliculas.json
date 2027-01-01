@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-31T17:57:18.745Z",
+ "actualizado": "2027-01-01T18:19:45.094Z",
  "fuentes": {
   "CP": "2026-12-31",
-  "CC": "2026-12-31"
+  "CC": "2027-01-01"
  },
  "pelis": [
   {
@@ -75,19 +75,6 @@
     "CP": "https://www.cineprox.com/detalle-pelicula/2241-werwulf"
    },
    "img": "https://storage.googleapis.com/pantallas-prod/2241.jpg"
-  },
-  {
-   "clave": "la-bola-negra",
-   "titulo": "La Bola Negra",
-   "original": "",
-   "fecha": "2027-01-14",
-   "fechas": {
-    "CC": "2027-01-14"
-   },
-   "urls": {
-    "CC": "https://www.cinecolombia.com/peliculas/la-bola-negra"
-   },
-   "img": ""
   },
   {
    "clave": "mu-ki-ra",
@@ -1149,14 +1136,6 @@
    "fecha": "2027-01-07",
    "img": "https://film-cdn.moviexchange.com/api/cdn/release/0f913ce3-413f-42fc-8072-976620182925/media/Poster?width=420",
    "url": "https://www.cinecolombia.com/peliculas/werwulf"
-  },
-  {
-   "cine": "CC",
-   "titulo": "La Bola Negra",
-   "original": "La Bola Negra",
-   "fecha": "2027-01-14",
-   "img": "https://film-cdn.moviexchange.com/api/cdn/release/8acaa107-1844-4cd9-a458-f316aac7a202/media/Poster?width=420",
-   "url": "https://www.cinecolombia.com/peliculas/la-bola-negra"
   },
   {
    "cine": "CC",
